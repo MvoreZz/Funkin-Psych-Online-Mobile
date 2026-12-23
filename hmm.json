@@ -7,8 +7,9 @@
     },
     {
       "name": "lime",
-      "type": "haxelib",
-      "version": "8.1.3"
+      "type": "git",
+      "ref": "adbdbf23dd5a0ecd6c6b06a6f6704b6db9b6ef94",
+      "url": "https://github.com/ArkoseLabsOfficial/lime"
     },
     {
       "name": "openfl",
@@ -17,8 +18,9 @@
     },
     {
       "name": "flixel",
-      "type": "haxelib",
-      "version": "5.8.0"
+      "type": "git",
+      "ref": "main",
+      "url": "https://github.com/Prohack101010/flixel-5.8.0-fixed"
     },
     {
       "name": "flixel-addons",
@@ -37,8 +39,10 @@
     },
     {
       "name": "hxcpp",
-      "type": "haxelib",
-      "version": "4.3.2"
+      "type": "git",
+      "dir": null,
+      "ref": null,
+      "url": "https://github.com/AlafandyPorting/hxcpp-0.7.3"
     },
     {
       "name": "tjson",
@@ -61,8 +65,8 @@
       "name": "linc_luajit",
       "type": "git",
       "dir": null,
-      "ref": "master",
-      "url": "https://github.com/Snirozu/linc_luajit"
+      "ref": "main",
+      "url": "https://github.com/th2l-devs/linc_luajit"
     },
     {
       "name": "colyseus",
@@ -83,6 +87,11 @@
       "name": "UnRAR",
       "type": "haxelib",
       "version": "1.0.0"
+    },
+    {
+      "name": "away3d",
+      "type": "haxelib",
+      "version": "5.0.9"
     },
     {
       "name": "away3d",
@@ -111,7 +120,7 @@
     {
       "name": "lumod",
       "type": "haxelib",
-      "version": "2.2.0"
+      "version": "2.1.0"
     },
     {
       "name": "actuate",
@@ -155,14 +164,23 @@
       "url": "https://github.com/FunkinCrew/funkVis"
     },
     {
+      "name": "mobile-controls",
+      "type": "git",
+      "dir": null,
+      "ref": "main",
+      "url": "https://github.com/ArkoseLabsOfficial/mobile-controls-dev"
+    },
+    {
+      "name": "hscript-improved",
+      "type": "git",
+      "dir": null,
+      "ref": null,
+      "url": "https://github.com/PsychExtendedThings/hscript-improved"
+    },
+    {
       "name": "tink_await",
       "type": "haxelib",
       "version": "0.6.0"
-    },
-    {
-      "name": "feathersui",
-      "type": "haxelib",
-      "version": "1.3.1"
     }
   ]
 }
