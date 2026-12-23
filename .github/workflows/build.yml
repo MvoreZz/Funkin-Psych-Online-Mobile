@@ -26,8 +26,8 @@ on:
         type: string
 
 env:
-  HAXE_VERSION: 4.3.7
-  PROJECT_NAME: PsychExtendedOnline
+  HAXE_VERSION: 4.3.6
+  PROJECT_NAME: PsychOnlineMobile
 
 jobs:
   build:
@@ -58,15 +58,11 @@ jobs:
             .haxelib/
             /home/runner/haxelib/
             /Users/runner/haxelib/
-         #   C:/hostedtoolcache/windows/haxe/4.3.7/x64/lib/
             ~/.haxelib/
             export/release/android/haxe/
             export/release/android/obj/
             export/release/ios/${{ env.PROJECT_NAME }}/haxe/
             export/release/ios/${{ env.PROJECT_NAME }}/obj/
-            export\release\windows\haxe\
-            export\release\windows\obj\
-            .haxelib\
           restore-keys: |
             cache-build-${{ inputs.name }}
 
@@ -147,14 +143,11 @@ jobs:
             .haxelib/
             /home/runner/haxelib/
             /Users/runner/haxelib/
-          #  C:/hostedtoolcache/windows/haxe/4.3.7/x64/lib/
             ~/.haxelib/
             export/release/android/haxe/
             export/release/android/obj/
             export/release/ios/${{ env.PROJECT_NAME }}/haxe/
             export/release/ios/${{ env.PROJECT_NAME }}/obj/
-            export\release\windows\haxe\
-            export\release\windows\obj\
-            .haxelib\
           restore-keys: |
             cache-build-${{ inputs.name }}
+            
