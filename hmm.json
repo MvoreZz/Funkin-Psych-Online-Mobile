@@ -18,9 +18,8 @@
     },
     {
       "name": "flixel",
-      "type": "git",
-      "ref": "main",
-      "url": "https://github.com/Prohack101010/flixel-5.8.0-fixed"
+      "type": "haxelib",
+      "version": "5.8.0",
     },
     {
       "name": "flixel-addons",
