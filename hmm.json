@@ -182,6 +182,11 @@
       "version": "1.3.1"
     },
     {
+      "name": "grig.midi",
+      "type": "haxelib",
+      "version": "0.0.12"
+    },
+    {
       "name": "hscript-improved",
       "type": "git",
       "dir": null,
