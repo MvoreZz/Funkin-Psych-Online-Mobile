@@ -177,6 +177,11 @@
       "url": "https://github.com/ArkoseLabsOfficial/mobile-controls"
     },
     {
+      "name": "feathersui",
+      "type": "haxelib",
+      "version": "1.3.1"
+    },
+    {
       "name": "hscript-improved",
       "type": "git",
       "dir": null,
