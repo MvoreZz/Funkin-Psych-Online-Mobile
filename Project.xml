@@ -2,8 +2,8 @@
 <project>
 	<!-- _________________________ Application Settings _________________________ -->
 
-	<app version="0.14.9" title="Friday Night Funkin&#039;: Psych Online Mobile" packageName="boo.sniro.psychonline" package="boo.sniro.psychonline" main="Main" file="PsychOnlineMobils" company="Snirozu"/>
-	<app title="Psych Online" if="mobile"/>
+	<app version="0.14.9" title="Friday Night Funkin': Psych Online Mobile" packageName="boo.sniro.psychonline" package="boo.sniro.psychonline" main="Main" file="PsychOnlineMobils" company="Snirozu"/>
+	<app title="Psych Online Mobile" if="mobile"/>
 
 	<!--Switch Export with Unique ApplicationID and Icon-->
 	<set value="0x0100f6c013bbc000" name="APP_ID"/>
