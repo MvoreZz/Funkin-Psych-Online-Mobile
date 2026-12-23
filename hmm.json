@@ -70,7 +70,7 @@
     {
       "name": "colyseus",
       "type": "haxelib",
-      "version": "0.17.3"
+      "version": "0.17.13"
     },
     {
       "name": "colyseus-websocket",
@@ -86,11 +86,6 @@
       "name": "UnRAR",
       "type": "haxelib",
       "version": "1.0.0"
-    },
-    {
-      "name": "away3d",
-      "type": "haxelib",
-      "version": "5.0.9"
     },
     {
       "name": "away3d",
@@ -190,8 +185,8 @@
       "name": "hscript-improved",
       "type": "git",
       "dir": null,
-      "ref": null,
-      "url": "https://github.com/PsychExtendedThings/hscript-improved"
+      "ref": "943d3055235ac5b7c6bd65e14231aab9ee2442d1",
+      "url": "https://github.com/FNF-CNE-Devs/hscript-improved"
     },
     {
       "name": "tink_await",

@@ -132,15 +132,15 @@
 	<!-- _______________________________ Libraries ______________________________ -->
 
 	<section>
-		<haxelib version="8.1.3" name="lime"/>
+		<haxelib name="lime"/>
 		<haxelib version="9.3.3" name="openfl"/>
 		<haxelib version="5.8.0" name="flixel"/>
 		<haxelib version="3.2.2" name="flixel-addons"/>
 		<haxelib version="1.5.1" name="flixel-tools"/>
 		<haxelib version="2.6.4" name="flixel-ui"/>
-		<haxelib version="4.3.2" name="hxcpp"/>
+		<haxelib name="hxcpp"/>
 		<haxelib version="1.4.0" name="tjson"/>
-		<haxelib version="0.17.3" name="colyseus"/>
+		<haxelib version="0.17.13" name="colyseus"/>
 		<haxelib version="1.0.15" name="colyseus-websocket"/>
 		<haxelib version="3.4.0" name="HtmlParser"/>
 		<haxelib version="1.0.0" name="UnRAR"/>
