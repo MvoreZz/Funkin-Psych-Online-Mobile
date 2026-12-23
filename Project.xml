@@ -40,7 +40,6 @@
 
 	<section if="TOUCH_CONTROLS">
 		<haxelib name="mobile-controls"/>
-		<haxelib name="extension-androidtools" if="android"/>
 		<haxedef name="mobile_controls_file_support"/>
 		<assets path="mobile/storageModes.txt"/>
 	</section>
