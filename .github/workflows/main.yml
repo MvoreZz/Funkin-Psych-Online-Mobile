@@ -25,13 +25,13 @@ jobs:
             artifactPath: "export/release/android/bin/app/build/outputs/apk/release/*.apk"
             doCache: "NO"
             
-          - name: Windows-NORMAL
-            os: windows-latest
-            setupCommand: .\"setup/windows.bat"
-            buildArgs: "windows -D officialBuild -final"
-            artifactName: windowsBuild-x86_64
-            artifactPath: export\release\windows\bin\*
-            doCache: "YES"
+        #  - name: Windows-NORMAL
+        #    os: windows-latest
+          #  setupCommand: .\"setup/windows.bat"
+            #buildArgs: "windows -D officialBuild -final"
+           # artifactName: windowsBuild-x86_64
+           # artifactPath: export\release\windows\bin\*
+          #  doCache: "YES"
             
           - name: iOS-NORMAL
             os: macos-15
