@@ -42,6 +42,9 @@ import psychlua.HScript;
 #end
 import psychlua.DebugLuaText;
 import psychlua.ModchartSprite;
+#if TOUCH_CONTROLS
+import mobile.psychlua.Functions;
+#end
 
 class FunkinLua {
 	public static var Function_Stop:Dynamic = "##PSYCHLUA_FUNCTIONSTOP";
@@ -1948,6 +1951,10 @@ class FunkinLua {
 			return closed;
 		});
 
+		#if TOUCH_CONTROLS
+		mobile.psychlua.Functions.MobileFunctions.implement(this);
+		#if android mobile.psychlua.Functions.AndroidFunctions.implement(this); #end
+		#end
 		#if DISCORD_ALLOWED DiscordClient.addLuaCallbacks(lua); #end
 		#if ACHIEVEMENTS_ALLOWED Achievements.addLuaCallbacks(this); #end
 		#if HSCRIPT_ALLOWED HScript.implement(this); #end

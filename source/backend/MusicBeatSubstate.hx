@@ -4,6 +4,19 @@ import flixel.FlxSubState;
 
 class MusicBeatSubstate extends FlxSubState
 {
+	#if TOUCH_CONTROLS
+	public var mobileManager:mobile.MobileControlManager;
+	#end
+
+	override function destroy()
+	{
+		#if TOUCH_CONTROLS
+		if (mobileManager != null) mobileManager.destroy();
+		mobileManager = null;
+		#end
+		super.destroy();
+	}
+
 	public function new()
 	{
 		super();
@@ -27,6 +40,11 @@ class MusicBeatSubstate extends FlxSubState
 
 	override function update(elapsed:Float)
 	{
+		#if TOUCH_CONTROLS
+		if (mobileManager == null) mobileManager = new mobile.MobileControlManager(this);
+		mobile.TouchControls.ensure(this, mobileManager);
+		#end
+
 		//everyStep();
 		if(!persistentUpdate) MusicBeatState.timePassedOnState += elapsed;
 		var oldStep:Int = curStep;

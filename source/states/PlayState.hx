@@ -1427,7 +1427,7 @@ class PlayState extends MusicBeatState
 
 		if (GameClient.isConnected()) {
 			preloadTasks.push(() -> {
-				waitReadySpr = new Alphabet(0, 0, "PRESS ACCEPT TO START", true);
+				waitReadySpr = new Alphabet(0, 0, #if TOUCH_CONTROLS "TOUCH YOUR SCREEN TO START" #else "PRESS ACCEPT TO START" #end, true);
 				waitReadySpr.cameras = [camOther];
 				waitReadySpr.alignment = CENTERED;
 				waitReadySpr.x = FlxG.width / 2;
@@ -1607,6 +1607,10 @@ class PlayState extends MusicBeatState
 			setOnScripts('isDuel', isDuel);
 			setOnScripts('duoOpponentSID', duoOpponentSID);
 		});
+
+		#if TOUCH_CONTROLS
+		preloadTasks.push(setupTouchControls);
+		#end
 
 		var loaderGroup = new online.objects.LoadingSprite(preloadTasks.length, camLoading);
 		add(loaderGroup);
@@ -2211,6 +2215,10 @@ class PlayState extends MusicBeatState
 			}
 			if (!GameClient.isConnected())
 				generateStrums();
+
+			#if TOUCH_CONTROLS
+			applyVSliceHitbox();
+			#end
 
 			startedCountdown = true;
 			canPause = true;
@@ -3431,7 +3439,7 @@ class PlayState extends MusicBeatState
 			// 	endSong();
 			// }
 
-			if (!isReady && controls.ACCEPT && !inCutscene && canStart && canInput) {
+			if (!isReady && (controls.ACCEPT || mobile.TouchControls.tapped()) && !inCutscene && canStart && canInput) {
 				isReady = true;
 				FlxG.sound.play(Paths.sound('confirmMenu'), 0.5);
 				if (ClientPrefs.data.flashing)
@@ -5866,7 +5874,131 @@ class PlayState extends MusicBeatState
 		return splash;
 	}
 
+	#if TOUCH_CONTROLS
+	public static var hitboxPositions:Array<Float> = [];
+	public var customManagers:Map<String, Array<Dynamic>> = [];
+	public var lastGettedManager:mobile.MobileControlManager;
+
+	function setupTouchControls():Void
+	{
+		mobile.TouchControls.init();
+		if (mobileManager == null) mobileManager = new mobile.MobileControlManager(this);
+
+		var spectating:Bool = replayData != null || cpuControlled;
+		mobileManager.addMobilePad(spectating ? 'LEFT_RIGHT' : 'NONE', GameClient.isConnected() ? 'P_C_T' : spectating ? 'P_X_Y' : 'P_T');
+		mobileManager.addMobilePadCamera();
+
+		addPlayStateHitbox();
+	}
+
+	function applyVSliceHitbox():Void
+	{
+		if (!ClientPrefs.data.ogGameControls || mobileManager?.hitbox == null) return;
+		var strums = getPlayerStrums().members;
+		if (strums.length < Note.maniaKeys || strums[0] == null) return;
+		hitboxPositions = [for (i in 0...Note.maniaKeys) strums[i].x - 10];
+		reloadPlayStateHitbox('V Slice');
+	}
+
+	function onTouchNote(button:mobile.MobileButton, ids:Array<String>, unique:Int, down:Bool):Void
+	{
+		if (replayData != null || cpuControlled || paused || ids == null) return;
+		if (ids.filter(id -> id.startsWith('NOTE') || id.startsWith(Note.maniaKeys + 'K_NOTE')).length == 0) return;
+
+		var lane:Int = unique == -1 ? 0 : unique;
+		if (lane >= keysArray.length) return;
+
+		callOnScripts(down ? 'onButtonPressPre' : 'onButtonReleasePre', [lane]);
+		replayRecorder?.recordTouch(keysArray[lane], down ? 0 : 1);
+		if (down) keyPressed(lane);
+		else keyReleased(lane);
+		callOnScripts(down ? 'onButtonPress' : 'onButtonRelease', [lane]);
+	}
+
+	public static function checkManager(?managerName:String):mobile.MobileControlManager
+	{
+		if (managerName == null || managerName == '')
+			instance.lastGettedManager = instance.mobileManager;
+		else if (instance.customManagers.exists(managerName))
+			instance.lastGettedManager = instance.customManagers.get(managerName)[0];
+		return instance.lastGettedManager;
+	}
+
+	public function createNewManager(name:String, keyDetectionAllowed:Bool):Void
+	{
+		var manager = new mobile.MobileControlManager(this);
+		customManagers.set(name, [manager, keyDetectionAllowed]);
+		if (!variables.exists(name)) variables.set(name, manager);
+		if (!variables.exists(name + '_mobilePad')) variables.set(name + '_mobilePad', manager.mobilePad);
+		if (!variables.exists(name + '_hitbox')) variables.set(name + '_hitbox', manager.hitbox);
+		if (!variables.exists(name + '_joyStick')) variables.set(name + '_joyStick', manager.joyStick);
+	}
+
+	public static function checkMPadPress(buttonName:String, type = 'justPressed', ?managerName:String):Bool
+	{
+		var button = checkManager(managerName)?.mobilePad?.getButton(buttonName);
+		return button != null && Reflect.getProperty(button, type) == true;
+	}
+
+	public static function checkHBoxPress(buttonName:String, type = 'justPressed', ?managerName:String):Bool
+	{
+		var button = checkManager(managerName)?.hitbox?.getButton(buttonName);
+		return button != null && Reflect.getProperty(button, type) == true;
+	}
+
+	public function reloadPlayStateHitbox(?mode:String):Void
+	{
+		removePlayStateHitbox();
+		addPlayStateHitbox(mode);
+	}
+
+	public function addPlayStateHitbox(?mode:String, ?makeInvisibleFirst:Bool, ?hints:Null<Bool>):Void
+	{
+		mobileManager.addHitbox(mode, hints == null ? ClientPrefs.data.hitboxHint : hints);
+		mobileManager.addHitboxCamera();
+		connectControlToNotes(null, 'hitbox');
+		mobileManager.hitbox.visible = makeInvisibleFirst != true && replayData == null && !cpuControlled;
+		addHitboxDeadZone(null, ['buttonT', 'buttonC', 'buttonP']);
+	}
+
+	public function addHitboxDeadZone(?managerName:String, deadZoneButtons:Array<String>):Void
+	{
+		var manager = checkManager(managerName);
+		manager?.hitbox?.forEachAlive((button) ->
+		{
+			for (deadButton in deadZoneButtons)
+				if (manager.mobilePad?.getButton(deadButton) != null)
+					button.deadZones.push(manager.mobilePad.getButton(deadButton));
+		});
+	}
+
+	public function connectControlToNotes(?managerName:String, ?control:String):Void
+	{
+		var manager = checkManager(managerName);
+		switch (control)
+		{
+			case 'mobilePad':
+				manager.mobilePad?.onButtonDown?.add((button, ids, unique) -> onTouchNote(button, ids, unique, true));
+				manager.mobilePad?.onButtonUp?.add((button, ids, unique) -> onTouchNote(button, ids, unique, false));
+			case 'hitbox':
+				manager.hitbox?.onButtonDown?.add((button, ids, unique) -> onTouchNote(button, ids, unique, true));
+				manager.hitbox?.onButtonUp?.add((button, ids, unique) -> onTouchNote(button, ids, unique, false));
+		}
+	}
+
+	public function removePlayStateHitbox():Void
+	{
+		mobileManager?.hitbox?.forEachAlive((button) -> button.deadZones = []);
+		mobileManager?.removeHitbox();
+	}
+	#end
+
 	override function destroy() {
+		#if TOUCH_CONTROLS
+		for (manager in customManagers)
+			(manager[0] : mobile.MobileControlManager).destroy();
+		customManagers.clear();
+		#end
 		#if LUA_ALLOWED
 		for (i in 0...luaArray.length) {
 			var lua:FunkinLua = luaArray[0];

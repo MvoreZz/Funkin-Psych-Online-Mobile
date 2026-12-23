@@ -509,7 +509,7 @@ class SkinsState extends MusicBeatState {
 			Conductor.songPosition = music.time;
 		}
 
-        if (FlxG.keys.pressed.SHIFT) {
+        if ((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('X'))) {
 			if (character.members[0] != null) {
 				if (controls.NOTE_UP) {
 					character.members[0].playAnim("singUP");
@@ -538,7 +538,7 @@ class SkinsState extends MusicBeatState {
 			}
         }
 
-		if (FlxG.keys.justPressed.CONTROL) {
+		if ((FlxG.keys.justPressed.CONTROL || mobile.TouchControls.justPressed('V'))) {
 			if (selectTimer != null)
 				selectTimer.active = false;
 
@@ -644,7 +644,7 @@ class SkinsState extends MusicBeatState {
 			openSubState(selState);
 		}
 
-		if (!FlxG.keys.pressed.SHIFT && controls.ACCEPT) {
+		if (!(FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('X')) && controls.ACCEPT) {
 			if (selectTimer != null && !selectTimer.finished) {
 				selectTimer.onComplete(selectTimer);
 				selectTimer.cancel();
@@ -674,7 +674,7 @@ class SkinsState extends MusicBeatState {
 			FlxTween.tween(characterCamera, {zoom: characterCamera.zoom + 0.15}, 0.4, {ease: FlxEase.elasticInOut});
         }
 
-		if (controls.BACK || (!FlxG.keys.pressed.SHIFT && controls.ACCEPT)) {
+		if (controls.BACK || (!(FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('X')) && controls.ACCEPT)) {
 			stopUpdates = true;
 
 			FlxTween.tween(hud, {alpha: 0}, 0.5, {ease: FlxEase.quadIn});
@@ -684,12 +684,12 @@ class SkinsState extends MusicBeatState {
 			});
 		}
 
-		if (FlxG.keys.justPressed.EIGHT && curCharacter != -1) {
+		if ((FlxG.keys.justPressed.EIGHT || mobile.TouchControls.justPressed('D')) && curCharacter != -1) {
 			Mods.currentModDirectory = charactersList[curCharacter][3];
 			switchState(() -> new CharacterEditorState(getCharacterName(curCharacter), false, true));
 		}
 
-		if (FlxG.keys.justPressed.TAB) {
+		if ((FlxG.keys.justPressed.TAB || mobile.TouchControls.justPressed('C'))) {
 			flipped = !flipped;
 			prevCharacter = null;
 			setCharacter(0);
@@ -697,7 +697,7 @@ class SkinsState extends MusicBeatState {
 			// LoadingState.loadAndSwitchState(new SkinsState());
 		}
 
-		if (FlxG.keys.justPressed.F1) {
+		if ((FlxG.keys.justPressed.F1 || mobile.TouchControls.justPressed('Y'))) {
 			switch (Main.repoHost) {
 				case 'github':
 					RequestSubstate.requestURL("https://github.com/Snirozu/Funkin-Psych-Online/wiki#skins", true);
@@ -708,11 +708,11 @@ class SkinsState extends MusicBeatState {
 			}
 		}
 
-		if (FlxG.keys.pressed.ALT && FlxG.keys.justPressed.F2) {
+		if (FlxG.keys.pressed.ALT && (FlxG.keys.justPressed.F2 || mobile.TouchControls.justPressed('Z'))) {
 			switchState(() -> new DownloaderState('collection:110039', ModProvider.GB));
 		}
 
-		if (!FlxG.keys.pressed.ALT && FlxG.keys.justPressed.F2) {
+		if (!FlxG.keys.pressed.ALT && (FlxG.keys.justPressed.F2 || mobile.TouchControls.justPressed('Z'))) {
 			switchState(() -> new DownloaderState('category:43788', ModProvider.GB));
 		}
 
@@ -1019,7 +1019,7 @@ class SkinsState extends MusicBeatState {
 		super.stepHit();
 
 		// thats how you do it ninjamuffin duh
-		if (!FlxG.keys.pressed.SHIFT)
+		if (!(FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('X')))
 			if (leftHoldTime > 0.5) {
 				setCharacter(-1, true);
 			}

@@ -350,7 +350,7 @@ class OnlineState extends MusicBeatState {
 
 		var mouseInItems = FlxG.mouse.y > items.y && FlxG.mouse.y < items.y + items.members.length * 40;
 
-		if (FlxG.mouse.justPressed && inputWait) {
+		if (mobile.TouchControls.mouseJustPressed() && inputWait) {
 			if (!FlxG.mouse.overlaps(items.members[curSelected])) {
 				inputWait = false;
 				return;
@@ -359,7 +359,7 @@ class OnlineState extends MusicBeatState {
 			return;
 		}
 
-		if (FlxG.mouse.justPressedRight && inputWait && Clipboard.text != null) {
+		if (mobile.TouchControls.mouseJustPressed()Right && inputWait && Clipboard.text != null) {
 			inputString += Clipboard.text;
 		}
 
@@ -374,7 +374,7 @@ class OnlineState extends MusicBeatState {
 			else if (controls.UI_DOWN_P)
 				changeSelection(1);
 
-			if (controls.ACCEPT || (FlxG.mouse.justPressed && mouseInItems)) {
+			if (controls.ACCEPT || (mobile.TouchControls.mouseJustPressed() && mouseInItems)) {
 				switch (itms[curSelected].toLowerCase()) {
 					case "join":
 						inputWait = true;
@@ -411,7 +411,7 @@ class OnlineState extends MusicBeatState {
 				GameClient.joinRoom(Clipboard.text, onRoomJoin);
 			}
 
-			if (FlxG.mouse.justPressed || FlxG.mouse.justMoved) {
+			if (mobile.TouchControls.mouseJustPressed() || FlxG.mouse.justMoved) {
 				if (FlxG.mouse.overlaps(discord)) {
 					discord.alpha = 1;
 					discord.animation.play("active");
@@ -420,7 +420,7 @@ class OnlineState extends MusicBeatState {
 					itemDesc.text = "Join Psych Online Discord Server!";
 					itemDesc.screenCenter(X);
 
-					if (FlxG.mouse.justPressed) {
+					if (mobile.TouchControls.mouseJustPressed()) {
 						RequestSubstate.requestURL("https://discord.gg/juHypjWuNc", true);
 					}
 				}
@@ -437,7 +437,7 @@ class OnlineState extends MusicBeatState {
 					itemDesc.text = "Documentation, FAQ and the Source Code!";
 					itemDesc.screenCenter(X);
 
-					if (FlxG.mouse.justPressed) {
+					if (mobile.TouchControls.mouseJustPressed()) {
 						switch (Main.repoHost) {
 							case 'github':
 								RequestSubstate.requestURL("https://github.com/Snirozu/Funkin-Psych-Online/wiki", true);
@@ -461,7 +461,7 @@ class OnlineState extends MusicBeatState {
 						itemDesc.text = "Follow the official Psych Online Bluesky account!";
 						itemDesc.screenCenter(X);
 
-						if (FlxG.mouse.justPressed) {
+						if (mobile.TouchControls.mouseJustPressed()) {
 							RequestSubstate.requestURL("https://bsky.app/profile/funkin.sniro.boo", true);
 						}
 					}
@@ -479,7 +479,7 @@ class OnlineState extends MusicBeatState {
 						itemDesc.text = "Follow the official Psych Online Twitter account!";
 						itemDesc.screenCenter(X);
 
-						if (FlxG.mouse.justPressed) {
+						if (mobile.TouchControls.mouseJustPressed()) {
 							RequestSubstate.requestURL("https://twitter.com/PsychOnlineFNF", true);
 						}
 					}

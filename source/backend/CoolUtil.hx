@@ -42,6 +42,11 @@ class CoolUtil
 		return text.charAt(0).toUpperCase() + text.substr(1).toLowerCase();
 
 	@:unreflective
+	public static function showPopUp(message:String, title:String):Void
+	{
+		lime.app.Application.current.window.alert(message, title);
+	}
+
 	inline public static function coolTextFile(path:String):Array<String>
 	{
 		var daList:String = null;

@@ -90,6 +90,7 @@ class Main extends Sprite
         hscript.Config.IMPORT_BLACKLIST = online.backend.Deflection.classPathsBlacklist.copy();
 
 		// cpp.vm.Profiler.start("profiler.txt");
+		#if !mobile
 		if (Path.normalize(Sys.getCwd()) != Path.normalize(lime.system.System.applicationDirectory)) {
 			Sys.setCwd(lime.system.System.applicationDirectory);
 
@@ -102,6 +103,14 @@ class Main extends Sprite
 				Sys.exit(1);
 			}
 		}
+		#else
+		#if android
+		mobile.backend.StorageUtil.initExternalStorageDirectory();
+		mobile.backend.StorageUtil.requestPermissions();
+		mobile.backend.StorageUtil.copySpesificFileFromAssets('mobile/storageModes.txt', mobile.backend.StorageUtil.getCustomStoragePath());
+		#end
+		Sys.setCwd(mobile.backend.StorageUtil.getStorageDirectory());
+		#end
 		
 		// Lib.current.addChild(view3D = new online.away.View3DHandler());
 		var alertSprite = new online.gui.Alert();
@@ -146,6 +155,7 @@ class Main extends Sprite
 		var stageWidth:Int = Lib.current.stage.stageWidth;
 		var stageHeight:Int = Lib.current.stage.stageHeight;
 
+		#if !mobile
 		if (game.zoom == -1.0)
 		{
 			var ratioX:Float = stageWidth / game.width;
@@ -154,6 +164,7 @@ class Main extends Sprite
 			game.width = Math.ceil(stageWidth / game.zoom);
 			game.height = Math.ceil(stageHeight / game.zoom);
 		}
+		#end
 
 		CoolUtil.setDarkMode(true);
 
@@ -186,6 +197,13 @@ class Main extends Sprite
 		Controls.instance = new Controls();
 		ClientPrefs.loadDefaultKeys();
 		addChild(new FunkinFlxGame(game.width, game.height, game.initialState, #if (flixel < "5.0.0") game.zoom, #end game.framerate, game.framerate, game.skipSplash, game.startFullscreen));
+
+		#if android
+		FlxG.android.preventDefaultKeys = [BACK];
+		#end
+		#if TOUCH_CONTROLS
+		mobile.ScreenUtil.wideScreen.enabled = ClientPrefs.data.wideScreen;
+		#end
 		
 		#if !mobile
 		fpsVar = new FPS(10, 3, 0xFFFFFF);

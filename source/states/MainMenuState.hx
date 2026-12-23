@@ -314,7 +314,7 @@ class MainMenuState extends MusicBeatState
 				FlxG.switchState(() -> new TitleState());
 			}
 
-			if (controls.ACCEPT || (FlxG.mouse.justPressed && FlxG.mouse.overlaps(menuItems.members[curSelected])))
+			if (controls.ACCEPT || (mobile.TouchControls.mouseJustPressed() && FlxG.mouse.overlaps(menuItems.members[curSelected])))
 			{
 				if (optionShit[curSelected] == 'donate')
 				{
@@ -377,14 +377,14 @@ class MainMenuState extends MusicBeatState
 				}
 			}
 			#if desktop
-			else if (controls.justPressed('debug_1'))
+			else if ((controls.justPressed('debug_1') || mobile.TouchControls.justPressed('E')))
 			{
 				selectedSomethin = true;
 				FlxG.switchState(() -> new MasterEditorMenu());
 			}
 			#end
 
-			if (FlxG.mouse.justPressed && updatEBg != null && FlxG.mouse.overlaps(updatEBg)) {
+			if (mobile.TouchControls.mouseJustPressed() && updatEBg != null && FlxG.mouse.overlaps(updatEBg)) {
 				if (TitleState.mustUpdate)
 					online.substates.RequestSubstate.requestURL(Main.updatePageURL, true);
 				else

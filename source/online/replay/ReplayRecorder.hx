@@ -197,6 +197,10 @@ class ReplayRecorder extends FlxBasic {
 		}
 	}
 
+	public function recordTouch(id:String, move:Int) {
+		recordKey(Conductor.songPosition, [id], 0, move, false);
+	}
+
 	function recordKey(time:Float, ids:Array<String>, keyCode:Int, move:Int, isKeyboard:Bool) {
 		if (isKeyboard) {
 			switch (keyCode) {

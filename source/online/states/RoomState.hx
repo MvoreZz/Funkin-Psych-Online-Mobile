@@ -743,18 +743,18 @@ class RoomState extends MusicBeatState /*#if interpret implements interpret.Inte
 
 			// Log.trace('playerHold = ' + playerHold + ', oppHold = ' + oppHold);
 
-			if (FlxG.keys.pressed.ALT) { // useless, but why not?
-				var suffix = FlxG.keys.pressed.CONTROL ? 'miss' : '';
-				if (controls.NOTE_LEFT_P) {
+			if ((FlxG.keys.pressed.ALT || mobile.TouchControls.pressed('Y'))) { // useless, but why not?
+				var suffix = (FlxG.keys.pressed.CONTROL || mobile.TouchControls.pressed('M')) ? 'miss' : '';
+				if ((controls.NOTE_LEFT_P || mobile.TouchControls.justPressed('LEFT'))) {
 					playerAnim('singLEFT' + suffix);
 				}
-				if (controls.NOTE_RIGHT_P) {
+				if ((controls.NOTE_RIGHT_P || mobile.TouchControls.justPressed('RIGHT'))) {
 					playerAnim('singRIGHT' + suffix);
 				}
-				if (controls.NOTE_UP_P) {
+				if ((controls.NOTE_UP_P || mobile.TouchControls.justPressed('UP'))) {
 					playerAnim('singUP' + suffix);
 				}
-				if (controls.NOTE_DOWN_P) {
+				if ((controls.NOTE_DOWN_P || mobile.TouchControls.justPressed('DOWN'))) {
 					playerAnim('singDOWN' + suffix);
 				}
 				if (controls.TAUNT) {
@@ -774,7 +774,7 @@ class RoomState extends MusicBeatState /*#if interpret implements interpret.Inte
 				if (controls.UI_DOWN_P) {
 					changeSelection(-1);
 				}
-				if (FlxG.keys.pressed.CONTROL && FlxG.keys.justPressed.C) {
+				if ((FlxG.keys.pressed.CONTROL || mobile.TouchControls.pressed('M')) && FlxG.keys.justPressed.C) {
 					Clipboard.text = GameClient.getRoomSecret(true);
 					Alert.alert("Room code copied!");
 				}
@@ -784,7 +784,7 @@ class RoomState extends MusicBeatState /*#if interpret implements interpret.Inte
 				}
 			}
 			
-			if ((!FlxG.keys.pressed.ALT && controls.ACCEPT) || FlxG.mouse.justPressed) {
+			if ((!(FlxG.keys.pressed.ALT || mobile.TouchControls.pressed('Y')) && controls.ACCEPT) || mobile.TouchControls.mouseJustPressed()) {
 				switch (curSelected) {
 					case 0:
 						openSubState(new RoomSettingsSubstate());
@@ -864,7 +864,7 @@ class RoomState extends MusicBeatState /*#if interpret implements interpret.Inte
 						}
 				}
 			}
-			else if (FlxG.mouse.justPressedRight) {
+			else if (mobile.TouchControls.mouseJustPressed()Right) {
 				if (curSelected == 5) {
 					FlxG.switchState(() -> new DownloaderState());
 				}
@@ -1187,7 +1187,7 @@ class LobbyCharacter extends FlxTypedGroup<FlxSprite> {
 				character.y + character.height / 2 - dlSkinTxt.height / 2
 			);
 
-			if (FlxG.mouse.justPressed && FlxG.mouse.overlaps(character, character.camera))
+			if (mobile.TouchControls.mouseJustPressed() && FlxG.mouse.overlaps(character, character.camera))
 				loadCharacter(true, true);
 		}
 		else if (_changedNoSkin) {
@@ -1392,7 +1392,7 @@ class LobbyStage extends BaseStage {
 				randi.colorTransform.redOffset = 100;
 				randi.colorTransform.greenOffset = 100;
 				randi.colorTransform.blueOffset = 100;
-				if (FlxG.mouse.justPressed) {
+				if (mobile.TouchControls.mouseJustPressed()) {
 					var dialogue = '';
 					var dialogist = '';
 					switch (randiName) {

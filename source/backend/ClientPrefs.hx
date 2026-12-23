@@ -21,6 +21,17 @@ enum abstract InputType(Int) from Int from UInt to Int to UInt
 
 // Add a variable here and it will get automatically saved
 class SaveVariables {
+	public var wideScreen:Bool = false;
+	public var storageType:String = "EXTERNAL_DATA";
+	public var hitboxHint:Bool = false;
+	public var ogGameControls:Bool = false;
+	public var extraKeys:Int = 0;
+	public var hitboxAlpha:Float = 0.7;
+	public var mobilePadAlpha:Float = 0.6;
+	public var hitboxType:String = 'Gradient';
+	public var hitboxLocation:String = 'Bottom';
+	public var hitboxMode:String = 'Normal (New)';
+	public var mobileExtraKeyReturns:Array<String> = ['SHIFT', 'SPACE', 'Q', 'E'];
 	public var downScroll:Bool = false;
 	public var middleScroll:Bool = false;
 	public var opponentStrums:Bool = true;

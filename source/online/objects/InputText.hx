@@ -27,8 +27,12 @@ class InputText extends FlxInputText {
         };
     }
 
+    var keyboardShown:Bool = false;
+
     override function update(elapsed) {
         super.update(elapsed);
+
+		if (hasFocus != keyboardShown) mobile.TouchControls.setKeyboard(keyboardShown = hasFocus);
 
 		if (hasFocus && (FlxG.keys.justPressed.ESCAPE || (FlxG.mouse.justPressed && !FlxG.mouse.overlaps(this)))) {
             hasFocus = false;

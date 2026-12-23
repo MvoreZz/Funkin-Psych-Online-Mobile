@@ -9,7 +9,7 @@ import backend.StageData;
 class OptionsState extends MusicBeatState
 {
 	var optionsMap:Map<String, Array<String>> = [
-		'main' => ['Controls', 'Performance', 'Visuals & UI', 'Game'],
+		'main' => ['Controls', 'Performance', 'Visuals & UI', 'Game' #if TOUCH_CONTROLS , 'Mobile', 'Extra Keys' #end],
 		'visuals' => ['Notes', 'Combo & Rating', 'User Interface', 'Accessibility'],
 		'game' => ['Gameplay', 'Preferences', 'Adjust Audio Delay'],
 	];
@@ -30,7 +30,7 @@ class OptionsState extends MusicBeatState
 		titleText.visible = optionsCategory != 'main';
 		titleText.text = optionsCategory;
 		titleText.screenCenter(X);
-		if (FlxG.mouse.justPressed)
+		if (mobile.TouchControls.mouseJustPressed())
 			forceUpdateNext = true;
 	}
 
@@ -79,6 +79,13 @@ class OptionsState extends MusicBeatState
 		}
 
 		switch(label) {
+			#if TOUCH_CONTROLS
+			case 'Mobile':
+				mobile.TouchControls.init();
+				openSubState(new mobile.options.MobileOptionsSubState());
+			case 'Extra Keys':
+				openSubState(new mobile.substates.MobileExtraControl());
+			#end
 			case 'Controls':
 				openSubState(new options.ControlsSubState());
 			case 'Performance':
@@ -222,7 +229,7 @@ class OptionsState extends MusicBeatState
 				optionsCategory = 'main';
 			}
 		}
-		else if (controls.ACCEPT || FlxG.mouse.justPressed) openSelectedSubstate(options[curSelected]);
+		else if (controls.ACCEPT || mobile.TouchControls.mouseJustPressed()) openSelectedSubstate(options[curSelected]);
 	}
 	
 	function changeSelection(change:Int = 0) {

@@ -9,6 +9,7 @@ import lime.system.Clipboard;
 class ChatBox extends FlxTypedSpriteGroup<FlxSprite> {
 	public static var instance:ChatBox;
 	var prevMouseVisibility:Bool = false;
+    var keyboardShown:Bool = false;
     public var focused(default, set):Bool = false;
 	function set_focused(v) {
 		if (v) {
@@ -263,7 +264,7 @@ class ChatBox extends FlxTypedSpriteGroup<FlxSprite> {
 
         super.update(elapsed);
 
-		if (FlxG.keys.justPressed.TAB) {
+		if ((FlxG.keys.justPressed.TAB || mobile.TouchControls.justPressed('C'))) {
 			focused = !focused;
 		}
 
@@ -275,6 +276,7 @@ class ChatBox extends FlxTypedSpriteGroup<FlxSprite> {
 		alpha = targetAlpha;
 
 		typeText.hasFocus = focused;
+		if (focused != keyboardShown) mobile.TouchControls.setKeyboard(keyboardShown = focused);
     }
 
 	function parseCommand(text:String) {

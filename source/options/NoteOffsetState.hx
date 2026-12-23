@@ -457,7 +457,7 @@ class NoteOffsetState extends MusicBeatState
 				}
 			}
 
-			if(controls.RESET)
+			if((controls.RESET || mobile.TouchControls.justPressed('C')))
 			{
 				for (i in 0...getComboOffset().length)
 				{
@@ -495,7 +495,7 @@ class NoteOffsetState extends MusicBeatState
 				updateNoteDelay();
 			}
 
-			if(controls.RESET)
+			if((controls.RESET || mobile.TouchControls.justPressed('C')))
 			{
 				holdTime = 0;
 				barPercent = 0;

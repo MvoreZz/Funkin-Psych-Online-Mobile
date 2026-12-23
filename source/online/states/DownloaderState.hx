@@ -290,7 +290,7 @@ class DownloaderState extends MusicBeatState {
 				if (FlxG.mouse.overlaps(provIcon)) {
 					provIcon.alpha = 1.0;
 
-					if (FlxG.mouse.justPressed && !LoadingScreen.loading) {
+					if (mobile.TouchControls.mouseJustPressed() && !LoadingScreen.loading) {
 						modProvider = provIcon.provider;
 						updateModProvider();
 						loadNextPage(true);
@@ -299,10 +299,10 @@ class DownloaderState extends MusicBeatState {
 			}
 
 			if (!LoadingScreen.loading) {
-				if (FlxG.mouse.wheel == 1 || FlxG.keys.justPressed.Q) {
+				if (FlxG.mouse.wheel == 1 || (FlxG.keys.justPressed.Q || mobile.TouchControls.justPressed('LEFT'))) {
 					loadNextPage(-1);
 				}
-				if (FlxG.mouse.wheel == -1 || FlxG.keys.justPressed.E) {
+				if (FlxG.mouse.wheel == -1 || (FlxG.keys.justPressed.E || mobile.TouchControls.justPressed('RIGHT'))) {
 					loadNextPage(1);
 				}
 
@@ -330,7 +330,7 @@ class DownloaderState extends MusicBeatState {
 					changeSelection(5);
 				}
 
-				if (FlxG.mouse.justMoved || FlxG.mouse.justPressed) {
+				if (FlxG.mouse.justMoved || mobile.TouchControls.mouseJustPressed()) {
 					curSelected = -2;
 
 					if (FlxG.mouse.overlaps(searchBg)) {
@@ -350,12 +350,12 @@ class DownloaderState extends MusicBeatState {
 			else
 				searchBg.alpha = 0.6;
 
-			if (controls.ACCEPT || FlxG.mouse.justPressed) {
+			if (controls.ACCEPT || mobile.TouchControls.mouseJustPressed()) {
 				if (curSelected == -1) {
 					searchInput.hasFocus = true;
 				}
 				else if (curSelected >= 0 && items.length - 1 >= curSelected) {
-					if (FlxG.mouse.justPressed) {
+					if (mobile.TouchControls.mouseJustPressed()) {
 						if (FlxG.mouse.overlaps(items.members[curSelected].dlBg)) {
 							openModDownloads(items.members[curSelected].mod.id);
 						}
@@ -728,7 +728,7 @@ class ModItem extends FlxSpriteGroup {
 	override function update(elapsed) {
 		super.update(elapsed);
 
-		if ((FlxG.mouse.justPressed || FlxG.mouse.justMoved) && FlxG.mouse.overlaps(bg)) {
+		if ((mobile.TouchControls.mouseJustPressed() || FlxG.mouse.justMoved) && FlxG.mouse.overlaps(bg)) {
 			DownloaderState.curSelected = ID;
 		}
 

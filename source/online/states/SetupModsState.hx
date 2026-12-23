@@ -103,7 +103,7 @@ class SetupModsState extends MusicBeatState {
         if (disableInput) return;
 
 		if (!inInput) {
-			if (controls.ACCEPT || FlxG.mouse.justPressed) {
+			if (controls.ACCEPT || mobile.TouchControls.mouseJustPressed()) {
 				inInput = true;
 				changeSelection(0);
 			}
@@ -113,7 +113,7 @@ class SetupModsState extends MusicBeatState {
 			else if (controls.UI_DOWN_P || FlxG.mouse.wheel == -1)
 				changeSelection(1);
 
-			if (controls.BACK || FlxG.mouse.justPressedRight) {
+			if (controls.BACK || mobile.TouchControls.mouseJustPressed()Right) {
 				if (!FlxG.keys.pressed.SHIFT) {
 					var i = 0;
 					for (mod in swagMods) {
@@ -128,7 +128,7 @@ class SetupModsState extends MusicBeatState {
 			}
         }
 		else {
-			if (FlxG.mouse.justPressedRight) {
+			if (mobile.TouchControls.mouseJustPressed()Right) {
 				tempDisableInput();
 				inInput = false;
 				changeSelection(0);

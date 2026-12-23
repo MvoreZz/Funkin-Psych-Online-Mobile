@@ -79,7 +79,7 @@ class FindRoomState extends MusicBeatState {
 		else if (controls.UI_DOWN_P)
 			selected++;
 
-        if (FlxG.keys.justPressed.R) {
+        if ((FlxG.keys.justPressed.R || mobile.TouchControls.justPressed('C'))) {
 			@:privateAccess refreshTimer._timeCounter = 0;
 			refreshRooms();
         }
@@ -206,7 +206,7 @@ class RoomBox extends FlxSpriteGroup {
 		hitbox.x = x;
 		hitbox.y = y;
 
-		if (FlxG.mouse.overlaps(hitbox) && (FlxG.mouse.deltaX != 0 || FlxG.mouse.deltaY != 0 || FlxG.mouse.justPressed)) {
+		if (FlxG.mouse.overlaps(hitbox) && (FlxG.mouse.deltaX != 0 || FlxG.mouse.deltaY != 0 || mobile.TouchControls.mouseJustPressed())) {
 			FindRoomState.instance.selected = ID;
         }
 
@@ -216,7 +216,7 @@ class RoomBox extends FlxSpriteGroup {
 			hitbox.height = detailsTxt.y - hitbox.y + detailsTxt.height;
 			FindRoomState.instance.camFollow.setPosition(hitbox.getMidpoint().x, hitbox.getMidpoint().y);
 
-			if (FindRoomState.instance.controls.ACCEPT || (FlxG.mouse.justPressed && FlxG.mouse.overlaps(hitbox))) {
+			if (FindRoomState.instance.controls.ACCEPT || (mobile.TouchControls.mouseJustPressed() && FlxG.mouse.overlaps(hitbox))) {
 				GameClient.joinRoom('$code;${FindRoomState.instance.getAddress()}', (err) -> {
 					if (err != null) {
 						return;

@@ -921,13 +921,13 @@ class FreeplayState extends MusicBeatState
 			return;
 		}
 
-		if (!selected && !searchInputWait && FlxG.keys.justPressed.F) {
+		if (!selected && !searchInputWait && (FlxG.keys.justPressed.F || mobile.TouchControls.justPressed('S'))) {
 			searchInputWait = true;
 			searchString = searchString;
 		}
 
 		var shiftMult:Int = 1;
-		if(FlxG.keys.pressed.SHIFT) shiftMult = 3;
+		if((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Z'))) shiftMult = 3;
 
 		if (!selected) {
 			if(songs.length > 0)
@@ -955,7 +955,7 @@ class FreeplayState extends MusicBeatState
 					holdTime = 0;
 				}
 
-				if (controls.FAV && curSelected != -1) {
+				if ((controls.FAV || mobile.TouchControls.justPressed('F')) && curSelected != -1) {
 					var songId = songs[curSelected].songName + '-' + songs[curSelected].folder;
 					if (ClientPrefs.data.favSongs.contains(songId)) {
 						ClientPrefs.data.favSongs.remove(songId);
@@ -973,7 +973,7 @@ class FreeplayState extends MusicBeatState
 					changeSelection();
 				}
 
-				if (controls.RESET && curSelected != -1 && !FlxG.keys.pressed.ALT) {
+				if ((controls.RESET || mobile.TouchControls.justPressed('R')) && curSelected != -1 && !FlxG.keys.pressed.ALT) {
 					var songId = songs[curSelected].songName + '-' + songs[curSelected].folder;
 					if (ClientPrefs.data.hiddenSongs.contains(songId)) {
 						ClientPrefs.data.hiddenSongs.remove(songId);
@@ -1014,7 +1014,7 @@ class FreeplayState extends MusicBeatState
 				}
 			}
 
-			if (controls.RESET && FlxG.keys.pressed.ALT) {
+			if ((controls.RESET || mobile.TouchControls.justPressed('R')) && FlxG.keys.pressed.ALT) {
 				ClientPrefs.data.hiddenSongs = [];
 				ClientPrefs.saveSettings();
 				search();
@@ -1032,7 +1032,7 @@ class FreeplayState extends MusicBeatState
 					updateGroupTitle();
 				}
 
-				if (FlxG.keys.justPressed.CONTROL) {
+				if ((FlxG.keys.justPressed.CONTROL || mobile.TouchControls.justPressed('G'))) {
 					persistentUpdate = false;
 					var daCopy = searchGroupVList.copy();
 					for (i => item in daCopy)
@@ -1102,7 +1102,7 @@ class FreeplayState extends MusicBeatState
 				}
 			}
 
-			if(FlxG.keys.justPressed.SPACE)
+			if((FlxG.keys.justPressed.SPACE || mobile.TouchControls.justPressed('X')))
 			{
 				if (curSelected == -1) {
 					var newSel = FlxG.random.int(0, songs.length - 1);
@@ -1135,7 +1135,7 @@ class FreeplayState extends MusicBeatState
 				leaderboardTimer = 0;
 			}
 
-			if (chatBox == null && FlxG.keys.justPressed.TAB) {
+			if (chatBox == null && (FlxG.keys.justPressed.TAB || mobile.TouchControls.justPressed('Y'))) {
 				persistentUpdate = false;
 				FlxG.switchState(() -> new online.states.SkinsState());
 			}
@@ -1388,7 +1388,7 @@ class FreeplayState extends MusicBeatState
 			}
 		}
 
-		if (FlxG.keys.pressed.SHIFT && !selected) {
+		if ((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Z')) && !selected) {
 			itemsCameraZoom = FlxMath.lerp(itemsCameraZoom, 0.65, elapsed * 10);
 			itemsCameraScrollX = FlxMath.lerp(itemsCameraScrollX, 150, elapsed * 10);
 		}

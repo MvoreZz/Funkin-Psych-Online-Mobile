@@ -335,7 +335,7 @@ class GameplayChangersSubstate extends MusicBeatSubstate
 				}
 			}
 
-			if(controls.RESET)
+			if((controls.RESET || mobile.TouchControls.justPressed('C')))
 			{
 				for (i in 0...optionsArray.length)
 				{

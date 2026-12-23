@@ -2,6 +2,7 @@ package backend;
 
 import online.replay.ReplayPlayer;
 import online.replay.ReplayRecorder;
+import mobile.TouchControls;
 import flixel.input.gamepad.FlxGamepadButton;
 import flixel.input.gamepad.FlxGamepadInputID;
 import flixel.input.gamepad.mappings.FlxGamepadMapping;
@@ -101,6 +102,11 @@ class Controls
 			return moodyBlues.pressedKeys.get(key) == JUST_PRESSED;
 		}
 
+		if (TouchControls.bindJustPressed(key)) {
+			controllerMode = false;
+			return true;
+		}
+
 		var result:Bool = (FlxG.keys.anyJustPressed(keyboardBinds[key]) == true);
 		
 		if (result) controllerMode = false;
@@ -120,6 +126,11 @@ class Controls
 			return status == PRESSED || status == JUST_PRESSED;
 		}
 
+		if (TouchControls.bindPressed(key)) {
+			controllerMode = false;
+			return true;
+		}
+
 		var result:Bool = (FlxG.keys.anyPressed(keyboardBinds[key]) == true);
 		if(result) controllerMode = false;
 		else {
@@ -136,6 +147,11 @@ class Controls
 		if (moodyBlues != null && moodyBlues.ALLOWED_BINDS.contains(key)) {
 			var status = moodyBlues.pressedKeys.get(key);
 			return status == JUST_RELEASED;
+		}
+
+		if (TouchControls.bindJustReleased(key)) {
+			controllerMode = false;
+			return true;
 		}
 
 		var result:Bool = (FlxG.keys.anyJustReleased(keyboardBinds[key]) == true);

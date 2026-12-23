@@ -403,8 +403,8 @@ class OnlineOptionsState extends MusicBeatState {
 				mouseMoveTimeout = 0.6;
 				changeSelection(1);
 			}
-			else if ((mouseMoveTimeout <= 0 && (FlxG.mouse.deltaX != 0 || FlxG.mouse.deltaY != 0)) || FlxG.mouse.justPressed) {
-				if (FlxG.mouse.justPressed)
+			else if ((mouseMoveTimeout <= 0 && (FlxG.mouse.deltaX != 0 || FlxG.mouse.deltaY != 0)) || mobile.TouchControls.mouseJustPressed()) {
+				if (mobile.TouchControls.mouseJustPressed())
                 	curSelected = -1;
                 var i = 0;
                  for (item in items) {
@@ -421,9 +421,9 @@ class OnlineOptionsState extends MusicBeatState {
 		super.update(elapsed);
 
 		if (!inputWait) {
-			if ((controls.ACCEPT || FlxG.mouse.justPressed) && curOption != null) {
+			if ((controls.ACCEPT || mobile.TouchControls.mouseJustPressed()) && curOption != null) {
 				if (curOption.isInput) {
-					if (FlxG.mouse.justPressed)
+					if (mobile.TouchControls.mouseJustPressed())
 						for (i => input in curOption.inputs)
 							input.hasFocus = FlxG.mouse.overlaps(curOption.inputBgs[i], camera);
 					else

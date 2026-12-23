@@ -222,7 +222,7 @@ class SoFunkinSubstate extends MusicBeatSubstate {
 
 		updateScrollable(groupTitle, elapsed);
 
-		if (!searchInputWait && FlxG.keys.justPressed.F) {
+		if (!searchInputWait && (FlxG.keys.justPressed.F || mobile.TouchControls.justPressed('S'))) {
 			searchInputWait = true;
 			searchString = searchString;
 		}
