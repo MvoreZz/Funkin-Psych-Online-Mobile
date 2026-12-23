@@ -15,7 +15,7 @@ jobs:
             buildArgs: "android -ONLY_ARM64"
             artifactName: androidBuild
             artifactPath: "export/release/android/bin/app/build/outputs/apk/release/*.apk"
-            doCache: "YES"
+            doCache: "NO"
 
           - name: Android-(ARMV7)-NORMAL
             os: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
             buildArgs: "windows -D officialBuild -final"
             artifactName: windowsBuild-x86_64
             artifactPath: export\release\windows\bin\*
-            doCache: "YES"
+            doCache: "NO"
             
           - name: iOS-NORMAL
             os: macos-15
@@ -39,7 +39,7 @@ jobs:
             buildArgs: "ios -final -nosign -D officialBuild"
             artifactName: iOSBuild
             artifactPath: "export/release/ios/build/Release-iphoneos/*.ipa"
-            doCache: "YES"
+            doCache: "NO"
     uses: ./.github/workflows/build.yml
     with:
         name: ${{ matrix.name }}

@@ -93,6 +93,11 @@ jobs:
           haxelib run lime config JAVA_HOME $JAVA_HOME_21_X64
           haxelib run lime config ANDROID_SETUP true
 
+      - name: Debug Libraries
+        run: |
+          haxelib list
+          haxelib path lime
+
       - name: Compile
         run: haxelib run lime build ${{ inputs.buildArgs }}
 
