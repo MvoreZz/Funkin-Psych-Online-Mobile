@@ -140,7 +140,7 @@
 		<haxelib version="2.6.4" name="flixel-ui"/>
 		<haxelib version="4.3.2" name="hxcpp"/>
 		<haxelib version="1.4.0" name="tjson"/>
-		<haxelib version="0.17.13" name="colyseus"/>
+		<haxelib version="0.17.3" name="colyseus"/>
 		<haxelib version="1.0.15" name="colyseus-websocket"/>
 		<haxelib version="3.4.0" name="HtmlParser"/>
 		<haxelib version="1.0.0" name="UnRAR"/>
