@@ -864,7 +864,7 @@ class RoomState extends MusicBeatState /*#if interpret implements interpret.Inte
 						}
 				}
 			}
-			else if (mobile.TouchControls.mouseJustPressed()Right) {
+			else if (FlxG.mouse.justPressedRight) {
 				if (curSelected == 5) {
 					FlxG.switchState(() -> new DownloaderState());
 				}

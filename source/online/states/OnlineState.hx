@@ -359,7 +359,7 @@ class OnlineState extends MusicBeatState {
 			return;
 		}
 
-		if (mobile.TouchControls.mouseJustPressed()Right && inputWait && Clipboard.text != null) {
+		if (FlxG.mouse.justPressedRight && inputWait && Clipboard.text != null) {
 			inputString += Clipboard.text;
 		}
 
