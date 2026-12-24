@@ -108,6 +108,16 @@ jobs:
       - name: Compile
         run: haxelib run lime build ${{ inputs.buildArgs }}
 
+      - name: Show Android Manifest
+        if: failure()
+        shell: bash
+        run: |
+          f=export/release/android/bin/app/src/main/AndroidManifest.xml
+          if [ -f "$f" ]; then
+            cat -n "$f"
+            python3 -c "import xml.dom.minidom as m; m.parse('$f'); print('XML OK')" || true
+          fi
+
       - name: Make IPA
         if: startsWith(inputs.name, 'iOS')
         run: |
