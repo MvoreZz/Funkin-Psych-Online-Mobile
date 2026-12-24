@@ -208,9 +208,9 @@ class MobileFunctions
 			return Haptic.vibrate(period, duration);
 		});
 
-		Lua_helper.add_callback(lua, "touchJustPressed", ScreenUtil.touch.justPressed);
-		Lua_helper.add_callback(lua, "touchPressed", ScreenUtil.touch.pressed);
-		Lua_helper.add_callback(lua, "touchJustReleased", ScreenUtil.touch.justReleased);
+		Lua_helper.add_callback(lua, "touchJustPressed", () -> ScreenUtil.touch.justPressed);
+		Lua_helper.add_callback(lua, "touchPressed", () -> ScreenUtil.touch.pressed);
+		Lua_helper.add_callback(lua, "touchJustReleased", () -> ScreenUtil.touch.justReleased);
 		Lua_helper.add_callback(lua, "touchPressedObject", function(object:String):Bool
 		{
 			var obj = PlayState.instance.getLuaObject(object);
