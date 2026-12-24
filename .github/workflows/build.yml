@@ -94,9 +94,12 @@ jobs:
           haxelib run lime config ANDROID_SETUP true
 
       - name: Debug Libraries
+        shell: bash
         run: |
           haxelib list
           haxelib path lime
+          git -C .haxelib/lime/git log -1 --oneline
+          grep -rn "sensor_id" .haxelib/lime/git/src || true
 
       - name: Compile
         run: haxelib run lime build ${{ inputs.buildArgs }}
