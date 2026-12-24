@@ -87,6 +87,7 @@ class MobileControlManager implements IFlxDestroyable {
 	{
 		if (hitbox != null)
 		{
+			hitbox.forEachAlive((button) -> button.deadZones = []); // pad buttons must not be destroyed twice
 			curState.remove(hitbox);
 			hitbox = FlxDestroyUtil.destroy(hitbox);
 		}

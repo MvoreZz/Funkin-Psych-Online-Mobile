@@ -7,7 +7,7 @@ import backend.ClientPrefs;
 import backend.CoolUtil;
 import backend.MusicBeatState;
 import backend.MusicBeatSubstate;
-import mobile.MobileConfig.ButtonModes;
+import mobile.FunkinMobileConfig.FunkinButtonModes;
 import objects.Note;
 #end
 
@@ -70,10 +70,10 @@ class TouchControls
 	{
 		if (initialized) return;
 		initialized = true;
-		MobileConfig.init('MobileControls', CoolUtil.getSavePath(), 'assets/mobile/', [
-			['MobilePad/DPadModes', ButtonModes.DPAD],
-			['MobilePad/ActionModes', ButtonModes.ACTION],
-			['Hitbox/HitboxModes', ButtonModes.HITBOX]
+		FunkinMobileConfig.init('MobileControls', CoolUtil.getSavePath(), 'assets/mobile/', [
+			['MobilePad/DPadModes', FunkinButtonModes.DPAD],
+			['MobilePad/ActionModes', FunkinButtonModes.ACTION],
+			['Hitbox/HitboxModes', FunkinButtonModes.HITBOX]
 		]);
 	}
 
