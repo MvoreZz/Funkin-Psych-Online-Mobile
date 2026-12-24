@@ -3,7 +3,7 @@ package mobile.objects;
 #if TOUCH_CONTROLS
 
 import backend.FunkinFileSystem;
-import mobile.MobileConfig;
+import mobile.FunkinMobileConfig;
 import mobile.MobileButton;
 
 import flixel.FlxG;
@@ -32,8 +32,8 @@ class FunkinJoyStick extends JoyStick {
 	//FNF Asset Stuff
 	override private function loadObjectGraphic(object:FlxSprite, graphic:String, img:String) {
 		var fixedModPath:String = graphic;
-		if (!graphic.startsWith(MobileConfig.mobileFolderPath))
-			graphic = MobileConfig.mobileFolderPath + graphic;
+		if (!graphic.startsWith(FunkinMobileConfig.mobileFolderPath))
+			graphic = FunkinMobileConfig.mobileFolderPath + graphic;
 
 		#if mobile_controls_file_support
 		var xmlGraphicExists:Bool = (FileSystem.exists('$graphic.xml') && FileSystem.exists('$graphic.png'));

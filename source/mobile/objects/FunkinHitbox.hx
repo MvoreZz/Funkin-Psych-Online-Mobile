@@ -3,7 +3,7 @@ package mobile.objects;
 #if TOUCH_CONTROLS
 
 import backend.FunkinFileSystem;
-import mobile.MobileConfig;
+import mobile.FunkinMobileConfig;
 import mobile.MobileButton;
 
 import mobile.Hitbox;
@@ -18,7 +18,7 @@ class FunkinHitbox extends Hitbox {
 	public var showHints:Bool;
 	public function new(?mode:String, ?showHints:Bool):Void
 	{
-		super(mode, false); //false means library's hitbox creation is disabled.
+		super('NONE', 0.7, false); //false means library's hitbox creation is disabled.
 		currentMode = mode; //use this there.
 		this.showHints = showHints;
 
@@ -42,12 +42,12 @@ class FunkinHitbox extends Hitbox {
 			//Use Seperated Mania File like in JS Engine Shaggy Mod
 			var maniaHitbox:String = 'Mania ${Note.maniaKeys}';
 			trace('maniaHitbox: $maniaHitbox');
-			if (MobileConfig.hitboxModes.exists(maniaHitbox) && Note.maniaKeys != 4) {
+			if (FunkinMobileConfig.hitboxModes.exists(maniaHitbox) && Note.maniaKeys != 4) {
 				trace('maniaHitbox found');
 				Custom = maniaHitbox;
 			}
 
-			if (!MobileConfig.hitboxModes.exists(Custom) || (Note.maniaKeys != 4 && Custom != maniaHitbox))
+			if (!FunkinMobileConfig.hitboxModes.exists(Custom) || (Note.maniaKeys != 4 && Custom != maniaHitbox))
 			{
 				var keys:Int = Note.maniaKeys;
 				var laneWidth:Int = Std.int(FlxG.width / keys);
@@ -62,19 +62,19 @@ class FunkinHitbox extends Hitbox {
 				return;
 			}
 
-			var currentHint = MobileConfig.hitboxModes.get(Custom).hints;
-			if (MobileConfig.hitboxModes.get(Custom).none != null)
-				currentHint = MobileConfig.hitboxModes.get(Custom).none;
-			if (ClientPrefs.data.extraKeys == 1 && MobileConfig.hitboxModes.get(Custom).single != null)
-				currentHint = MobileConfig.hitboxModes.get(Custom).single;
-			if (ClientPrefs.data.extraKeys == 2 && MobileConfig.hitboxModes.get(Custom).double != null)
-				currentHint = MobileConfig.hitboxModes.get(Custom).double;
-			if (ClientPrefs.data.extraKeys == 3 && MobileConfig.hitboxModes.get(Custom).triple != null)
-				currentHint = MobileConfig.hitboxModes.get(Custom).triple;
-			if (ClientPrefs.data.extraKeys == 4 && MobileConfig.hitboxModes.get(Custom).quad != null)
-				currentHint = MobileConfig.hitboxModes.get(Custom).quad;
-			if (ClientPrefs.data.extraKeys != 0 && MobileConfig.hitboxModes.get(Custom).hints != null)
-				currentHint = MobileConfig.hitboxModes.get(Custom).hints;
+			var currentHint = FunkinMobileConfig.hitboxModes.get(Custom).hints;
+			if (FunkinMobileConfig.hitboxModes.get(Custom).none != null)
+				currentHint = FunkinMobileConfig.hitboxModes.get(Custom).none;
+			if (ClientPrefs.data.extraKeys == 1 && FunkinMobileConfig.hitboxModes.get(Custom).single != null)
+				currentHint = FunkinMobileConfig.hitboxModes.get(Custom).single;
+			if (ClientPrefs.data.extraKeys == 2 && FunkinMobileConfig.hitboxModes.get(Custom).double != null)
+				currentHint = FunkinMobileConfig.hitboxModes.get(Custom).double;
+			if (ClientPrefs.data.extraKeys == 3 && FunkinMobileConfig.hitboxModes.get(Custom).triple != null)
+				currentHint = FunkinMobileConfig.hitboxModes.get(Custom).triple;
+			if (ClientPrefs.data.extraKeys == 4 && FunkinMobileConfig.hitboxModes.get(Custom).quad != null)
+				currentHint = FunkinMobileConfig.hitboxModes.get(Custom).quad;
+			if (ClientPrefs.data.extraKeys != 0 && FunkinMobileConfig.hitboxModes.get(Custom).hints != null)
+				currentHint = FunkinMobileConfig.hitboxModes.get(Custom).hints;
 
 			for (buttonData in currentHint)
 			{
