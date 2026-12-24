@@ -86,6 +86,19 @@ class Main extends Sprite
 
 	public static function main():Void
 	{
+		#if mobile
+		// An exception escaping main() ends the activity silently, so show it instead.
+		try
+			startGame()
+		catch (e:Dynamic)
+			mobile.backend.StorageUtil.reportError(Std.string(e) + '\n' + CallStack.toString(CallStack.exceptionStack(true)), 'Startup Error');
+		#else
+		startGame();
+		#end
+	}
+
+	static function startGame():Void
+	{
 		hscript.Interp.importRedirects = online.backend.Deflection.CLASS_ALIASES.copy();
         hscript.Config.IMPORT_BLACKLIST = online.backend.Deflection.classPathsBlacklist.copy();
 
@@ -109,7 +122,10 @@ class Main extends Sprite
 		mobile.backend.StorageUtil.requestPermissions();
 		mobile.backend.StorageUtil.copySpesificFileFromAssets('mobile/storageModes.txt', mobile.backend.StorageUtil.getCustomStoragePath());
 		#end
-		Sys.setCwd(mobile.backend.StorageUtil.getStorageDirectory());
+		try
+			Sys.setCwd(mobile.backend.StorageUtil.getStorageDirectory())
+		catch (e:Dynamic)
+			mobile.backend.StorageUtil.reportError('Could not open the game folder: $e', 'Storage Warning');
 		#end
 		
 		// Lib.current.addChild(view3D = new online.away.View3DHandler());
@@ -447,10 +463,14 @@ class Main extends Sprite
 
 		Log.error(alertMsg);
 
-		if (!FileSystem.exists("./crash/"))
-			FileSystem.createDirectory("./crash/");
-		File.saveContent(path, alertMsg);
-		Log.info("Crash dump saved in " + Path.normalize(path));
+		try {
+			if (!FileSystem.exists("./crash/"))
+				FileSystem.createDirectory("./crash/");
+			File.saveContent(path, alertMsg);
+			Log.info("Crash dump saved in " + Path.normalize(path));
+		} catch (e:Dynamic) {
+			Log.error("Could not save the crash dump: " + e);
+		}
 		
 		var daLine:Int = 0;
 		var daFile:String = '';
@@ -524,7 +544,10 @@ class Main extends Sprite
 		try {
 			GameClient.leaveRoom();
 		} catch (exc) {}
-		online.network.Auth.saveClose();
+		// saveClose() fails if the crash happens before the login data is loaded.
+		try {
+			online.network.Auth.saveClose();
+		} catch (exc) {}
 		Sys.exit(1);
 	}
 
