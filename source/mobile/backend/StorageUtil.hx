@@ -35,15 +35,56 @@ class StorageUtil
 {
 	#if sys
 	// root directory, used for handling the saved storage type and path
-	public static final rootDir:String = LimeSystem.applicationStorageDirectory;
+	// A getter, so no engine call runs during static initialization.
+	public static var rootDir(get, never):String;
+
+	static function get_rootDir():String
+		return Path.addTrailingSlash(LimeSystem.applicationStorageDirectory);
+
+	/** Logs a storage or startup problem and shows it on screen. Never closes the game. **/
+	public static function reportError(message:String, title:String):Void
+	{
+		trace('$title: $message');
+
+		try
+		{
+			var folder:String = getStorageDirectory() + 'crash/';
+			if (!FileSystem.exists(folder))
+				FileSystem.createDirectory(folder);
+			File.saveContent(folder + 'startup_' + Std.int(Sys.time()) + '.txt', title + '\n' + message);
+		}
+		catch (e:Dynamic)
+			trace('Could not save the error log: $e');
+
+		try
+			CoolUtil.showPopUp(message, title)
+		catch (e:Dynamic)
+			trace('Could not show the error alert: $e');
+	}
 
 	#if android
-	public static inline function getCustomStoragePath():String
-		return AndroidContext.getExternalFilesDir() + '/storageModes.txt';
+	public static function getCustomStoragePath():String
+		return getStorageDirectory() + 'storageModes.txt';
 	#end
 
-	public static inline function getStorageDirectory():String
-		return #if android haxe.io.Path.addTrailingSlash(AndroidContext.getExternalFilesDir()) #elseif ios lime.system.System.documentsDirectory #else Sys.getCwd() #end;
+	public static function getStorageDirectory():String
+	{
+		#if android
+		var path:String = null;
+		try
+			path = AndroidContext.getExternalFilesDir()
+		catch (e:Dynamic)
+			trace('getExternalFilesDir failed: $e');
+
+		if (path == null || path.length == 0)
+			path = LimeSystem.applicationStorageDirectory;
+		return Path.addTrailingSlash(path);
+		#elseif ios
+		return lime.system.System.documentsDirectory;
+		#else
+		return Sys.getCwd();
+		#end
+	}
 
 	#if android
 	public static function getCustomStorageDirectories(?doNotSeperate:Bool):Array<String>
@@ -73,66 +114,78 @@ class StorageUtil
 	// always force path due to haxe (This shit is dead for now)
 	public static var currentExternalStorageDirectory:String;
 	public static function initExternalStorageDirectory():String {
-		var daPath:String = '';
-		#if android
-		if (!FileSystem.exists(rootDir + 'storagetype.txt'))
-			File.saveContent(rootDir + 'storagetype.txt', ClientPrefs.data?.storageType ?? "EXTERNAL_DATA");
+		var fallback:String = getStorageDirectory();
+		var daPath:String = fallback;
+		var curStorageType:String = 'EXTERNAL_DATA';
 
-		var curStorageType:String = File.getContent(rootDir + 'storagetype.txt');
-
-		/* Put this there because I don't want to override original paths, also brokes the normal storage system */
-		for (line in getCustomStorageDirectories(true))
+		try
 		{
-			if (line.startsWith(curStorageType) && (line != '' || line != null)) {
-				var dat = line.split("|");
-				daPath = dat[1];
+			if (!FileSystem.exists(rootDir))
+				FileSystem.createDirectory(rootDir);
+
+			if (!FileSystem.exists(rootDir + 'storagetype.txt'))
+				File.saveContent(rootDir + 'storagetype.txt', ClientPrefs.data?.storageType ?? "EXTERNAL_DATA");
+
+			curStorageType = File.getContent(rootDir + 'storagetype.txt').trim();
+
+			/* Hardcoded Storage Types, these types cannot be changed by Custom Type */
+			switch(curStorageType) {
+				case 'EXTERNAL':
+					daPath = AndroidEnvironment.getExternalStorageDirectory() + '/.' + lime.app.Application.current.meta.get('file');
+				case 'EXTERNAL_OBB':
+					daPath = AndroidContext.getObbDir();
+				case 'EXTERNAL_MEDIA':
+					daPath = AndroidEnvironment.getExternalStorageDirectory() + '/Android/media/' + lime.app.Application.current.meta.get('packageName');
+				case 'EXTERNAL_DATA':
+					daPath = fallback;
+				default:
+					daPath = '';
+					for (line in getCustomStorageDirectories(true))
+					{
+						var dat = line.split("|");
+						if (dat.length > 1 && line.startsWith(curStorageType))
+							daPath = dat[1];
+					}
+					if (daPath == '') daPath = getExternalDirectory(curStorageType) + '/.' + lime.app.Application.current.meta.get('file');
 			}
+
+			daPath = Path.addTrailingSlash(daPath);
+			prepareDirectory(daPath);
+		}
+		catch (e:Dynamic)
+		{
+			var failedPath:String = daPath;
+			daPath = fallback;
+			try
+				prepareDirectory(daPath)
+			catch (fallbackError:Dynamic)
+				trace('Fallback storage is not writable: $fallbackError');
+
+			currentExternalStorageDirectory = daPath;
+			reportError('Storage "$curStorageType" is not available:\n$failedPath\n$e\n\nUsing instead:\n$daPath', 'Storage Warning');
 		}
 
-		/* Hardcoded Storage Types, these types cannot be changed by Custom Type */
-		switch(curStorageType) {
-			case 'EXTERNAL':
-				daPath = AndroidEnvironment.getExternalStorageDirectory() + '/.' + lime.app.Application.current.meta.get('file');
-			case 'EXTERNAL_OBB':
-				daPath = AndroidContext.getObbDir();
-			case 'EXTERNAL_MEDIA':
-				daPath = AndroidEnvironment.getExternalStorageDirectory() + '/Android/media/' + lime.app.Application.current.meta.get('packageName');
-			case 'EXTERNAL_DATA':
-				daPath = AndroidContext.getExternalFilesDir();
-			default:
-				if (daPath == null || daPath == '') daPath = getExternalDirectory(curStorageType) + '/.' + lime.app.Application.current.meta.get('file');
-		}
-		daPath = Path.addTrailingSlash(daPath);
 		currentExternalStorageDirectory = daPath;
-
-		try
-		{
-			if (!FileSystem.exists(StorageUtil.getStorageDirectory()))
-				FileSystem.createDirectory(StorageUtil.getStorageDirectory());
-		}
-		catch (e:Dynamic)
-		{
-			CoolUtil.showPopUp('Please create directory to\n${StorageUtil.getStorageDirectory()}\nPress OK to close the game', "Error!");
-			lime.system.System.exit(1);
-		}
-
-		try
-		{
-			if (!FileSystem.exists(StorageUtil.getExternalStorageDirectory() + 'mods'))
-				FileSystem.createDirectory(StorageUtil.getExternalStorageDirectory() + 'mods');
-		}
-		catch (e:Dynamic)
-		{
-			CoolUtil.showPopUp('Please create directory to\n${StorageUtil.getExternalStorageDirectory()}\nPress OK to close the game', "Error!");
-			lime.system.System.exit(1);
-		}
-		#end
 		return daPath;
 	}
+
+	// Throws when the folder cannot be created or written to, for example without permission.
+	static function prepareDirectory(path:String):Void
+	{
+		var folder:String = Path.removeTrailingSlashes(path);
+		if (!FileSystem.exists(folder))
+			FileSystem.createDirectory(folder);
+		if (!FileSystem.exists(path + 'mods'))
+			FileSystem.createDirectory(path + 'mods');
+
+		File.saveContent(path + '.write_test', '');
+		FileSystem.deleteFile(path + '.write_test');
+	}
+
 	public static function getExternalStorageDirectory():String
 	{
 		#if android
-		return currentExternalStorageDirectory;
+		return currentExternalStorageDirectory ?? getStorageDirectory();
 		#elseif ios
 		return LimeSystem.documentsDirectory;
 		#else
@@ -142,18 +195,25 @@ class StorageUtil
 
 	public static function requestPermissions():Void
 	{
-		if (AndroidVersion.SDK_INT >= AndroidVersionCode.TIRAMISU)
-			AndroidPermissions.requestPermissions([
-				'READ_MEDIA_IMAGES',
-				'READ_MEDIA_VIDEO',
-				'READ_MEDIA_AUDIO',
-				'READ_MEDIA_VISUAL_USER_SELECTED'
-			]);
-		else
-			AndroidPermissions.requestPermissions(['READ_EXTERNAL_STORAGE', 'WRITE_EXTERNAL_STORAGE']);
+		try
+		{
+			if (AndroidVersion.SDK_INT >= AndroidVersionCode.TIRAMISU)
+				AndroidPermissions.requestPermissions([
+					'READ_MEDIA_IMAGES',
+					'READ_MEDIA_VIDEO',
+					'READ_MEDIA_AUDIO',
+					'READ_MEDIA_VISUAL_USER_SELECTED'
+				]);
+			else
+				AndroidPermissions.requestPermissions(['READ_EXTERNAL_STORAGE', 'WRITE_EXTERNAL_STORAGE']);
 
-		if (!AndroidEnvironment.isExternalStorageManager())
-			AndroidSettings.requestSetting('MANAGE_APP_ALL_FILES_ACCESS_PERMISSION');
+			if (AndroidVersion.SDK_INT >= AndroidVersionCode.R
+				&& currentExternalStorageDirectory != haxe.io.Path.addTrailingSlash(AndroidContext.getExternalFilesDir())
+				&& !AndroidEnvironment.isExternalStorageManager())
+				AndroidSettings.requestSetting('MANAGE_APP_ALL_FILES_ACCESS_PERMISSION');
+		}
+		catch (e:Dynamic)
+			reportError('Permission request failed: $e', 'Storage Warning');
 	}
 
 	public static var lastGettedPermission:Int;
