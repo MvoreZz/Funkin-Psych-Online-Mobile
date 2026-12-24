@@ -2,7 +2,7 @@
 <project>
 	<!-- _________________________ Application Settings _________________________ -->
 
-	<app version="0.14.9" title="Friday Night Funkin': Psych Online Mobile" packageName="boo.sniro.psychonline" package="boo.sniro.psychonline" main="Main" file="PsychOnlineMobils" company="Snirozu"/>
+	<app version="0.14.9" title="Psych Online Mobile" packageName="boo.sniro.psychonline" package="boo.sniro.psychonline" main="Main" file="PsychOnline" company="Snirozu"/>
 	<app title="Psych Online Mobile" if="mobile"/>
 
 	<!--Switch Export with Unique ApplicationID and Icon-->
@@ -132,7 +132,7 @@
 
 	<section>
 		<haxelib name="lime"/>
-		<haxelib version="9.3.3" name="openfl"/>
+		<haxelib version="9.4.1" name="openfl"/>
 		<haxelib version="5.8.0" name="flixel"/>
 		<haxelib version="3.2.2" name="flixel-addons"/>
 		<haxelib version="1.5.1" name="flixel-tools"/>
