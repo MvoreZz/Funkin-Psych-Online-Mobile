@@ -21,7 +21,17 @@ class ModDownloader {
 	}
 	public var onStatus:DownloaderStatus->Void;
 
-	static var downloadDir:String = openfl.filesystem.File.applicationDirectory.nativePath + "/downloads/";
+	// Resolved on first use: asking for a system folder during static initialization crashes Android.
+	static var downloadDir(get, never):String;
+
+	static function get_downloadDir():String {
+		#if mobile
+		// Main sets the working directory to writable storage before any download starts.
+		return haxe.io.Path.addTrailingSlash(Sys.getCwd()) + "downloads/";
+		#else
+		return openfl.filesystem.File.applicationDirectory.nativePath + "/downloads/";
+		#end
+	}
 	var downloadPath:String;
 	var id:String;
 	public var url:String;
