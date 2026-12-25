@@ -162,7 +162,20 @@ class StorageUtil
 				trace('Fallback storage is not writable: $fallbackError');
 
 			currentExternalStorageDirectory = daPath;
-			reportError('Storage "$curStorageType" is not available:\n$failedPath\n$e\n\nUsing instead:\n$daPath', 'Storage Warning');
+
+			var needsAccess:Bool = ['EXTERNAL_DATA', 'EXTERNAL_OBB', 'EXTERNAL_MEDIA'].indexOf(curStorageType) == -1
+				&& AndroidVersion.SDK_INT >= AndroidVersionCode.R
+				&& !AndroidEnvironment.isExternalStorageManager();
+			var hint:String = needsAccess ? '\n\nPress OK, allow "All files access", then restart the game.' : '';
+			reportError('Storage "$curStorageType" is not available:\n$failedPath\n$e\n\nUsing instead:\n$daPath$hint', 'Storage Warning');
+
+			if (needsAccess)
+			{
+				try
+					AndroidSettings.requestSetting('MANAGE_APP_ALL_FILES_ACCESS_PERMISSION')
+				catch (settingError:Dynamic)
+					trace('Could not open the permission screen: $settingError');
+			}
 		}
 
 		currentExternalStorageDirectory = daPath;
@@ -206,11 +219,6 @@ class StorageUtil
 				]);
 			else
 				AndroidPermissions.requestPermissions(['READ_EXTERNAL_STORAGE', 'WRITE_EXTERNAL_STORAGE']);
-
-			if (AndroidVersion.SDK_INT >= AndroidVersionCode.R
-				&& currentExternalStorageDirectory != haxe.io.Path.addTrailingSlash(AndroidContext.getExternalFilesDir())
-				&& !AndroidEnvironment.isExternalStorageManager())
-				AndroidSettings.requestSetting('MANAGE_APP_ALL_FILES_ACCESS_PERMISSION');
 		}
 		catch (e:Dynamic)
 			reportError('Permission request failed: $e', 'Storage Warning');

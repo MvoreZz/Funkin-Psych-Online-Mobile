@@ -131,7 +131,7 @@ class Main extends Sprite
 		mobile.backend.StorageUtil.copySpesificFileFromAssets('mobile/storageModes.txt', mobile.backend.StorageUtil.getCustomStoragePath());
 		#end
 		try
-			Sys.setCwd(mobile.backend.StorageUtil.getStorageDirectory())
+			Sys.setCwd(#if android mobile.backend.StorageUtil.getExternalStorageDirectory() #else mobile.backend.StorageUtil.getStorageDirectory() #end)
 		catch (e:Dynamic)
 			mobile.backend.StorageUtil.reportError('Could not open the game folder: $e', 'Storage Warning');
 		#end

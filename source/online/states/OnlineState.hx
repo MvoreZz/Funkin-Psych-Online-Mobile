@@ -37,6 +37,7 @@ class OnlineState extends MusicBeatState {
 	static var curSelected = 0;
 
 	var inputWait = false;
+	var keyboardShown:Bool = false;
 	var inputString(get, set):String;
 	function get_inputString():String {
 		switch (curSelected) {
@@ -331,10 +332,14 @@ class OnlineState extends MusicBeatState {
 		super.destroy();
 
 		FlxG.stage.removeEventListener(KeyboardEvent.KEY_DOWN, onKeyDown);
+		mobile.TouchControls.setKeyboard(false);
 	}
 
     override function update(elapsed) {
         super.update(elapsed);
+
+		if (inputWait != keyboardShown)
+			mobile.TouchControls.setKeyboard(keyboardShown = inputWait);
 
         if (disableInput) return;
 
@@ -400,6 +405,7 @@ class OnlineState extends MusicBeatState {
 				disableInput = true;
 
 				FlxG.stage.removeEventListener(KeyboardEvent.KEY_DOWN, onKeyDown);
+				mobile.TouchControls.setKeyboard(false);
 				FlxG.mouse.visible = false;
 
 				FlxG.sound.play(Paths.sound('cancelMenu'));

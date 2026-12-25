@@ -787,6 +787,7 @@ class FreeplayState extends MusicBeatState
 		FlxG.cameras.remove(hudCamera);
 
 		FlxG.stage.removeEventListener(KeyboardEvent.KEY_DOWN, onKeyDown);
+		mobile.TouchControls.setKeyboard(false);
 	}
 
 	override function openSubState(SubState:FlxSubState) {
@@ -874,6 +875,16 @@ class FreeplayState extends MusicBeatState
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+
+		#if mobile
+		// Tapping the screen finishes a search, in case the keyboard was dismissed.
+		if (searchInputWait && FlxG.mouse.justPressed) {
+			search();
+			tempDisableInput();
+		}
+		if (searchInputWait != keyboardShown)
+			mobile.TouchControls.setKeyboard(keyboardShown = searchInputWait);
+		#end
 
 		Conductor.songPosition = FlxG.sound.music.time;
 
@@ -2456,6 +2467,7 @@ class FreeplayState extends MusicBeatState
 	}
 	
 	var searchInputWait:Bool = false;
+	var keyboardShown:Bool = false;
 	function onKeyDown(e:KeyboardEvent) {
 		if (!searchInputWait) return;
 

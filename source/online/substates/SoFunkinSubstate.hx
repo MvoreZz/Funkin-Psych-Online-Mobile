@@ -34,6 +34,7 @@ class SoFunkinSubstate extends MusicBeatSubstate {
 	var searchUnderlay:FlxSprite;
 	var searchInputWait(default, set):Bool = false;
 	var searchString(default, set):String = '';
+	var keyboardShown:Bool = false;
 
 	public function new(options:Array<String>, ?selected:Int = 0, ?callback:Int->Bool) {
         super();
@@ -106,6 +107,7 @@ class SoFunkinSubstate extends MusicBeatSubstate {
 		super.destroy();
 
 		FlxG.stage.removeEventListener(KeyboardEvent.KEY_DOWN, onKeyDown);
+		mobile.TouchControls.setKeyboard(false);
 	}
 
 	function set_searchString(v) {
@@ -193,6 +195,16 @@ class SoFunkinSubstate extends MusicBeatSubstate {
 	var futureIconPath:String = null;
 	override function update(elapsed:Float) {
 		super.update(elapsed);
+
+		#if mobile
+		// Tapping the screen finishes a search, in case the keyboard was dismissed.
+		if (searchInputWait && !disableInputWaitNext && FlxG.mouse.justPressed) {
+			disableInputWaitNext = true;
+			search();
+		}
+		if (searchInputWait != keyboardShown)
+			mobile.TouchControls.setKeyboard(keyboardShown = searchInputWait);
+		#end
 
 		if (futureIcon != null) {
 			if (futureIcon.isComplete || futureIcon.isError) {

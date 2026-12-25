@@ -131,7 +131,8 @@ class MobileOptionsSubState extends BaseOptionsMenu {
 		if (ClientPrefs.data.storageType != lastStorageType) {
 			File.saveContent(lime.system.System.applicationStorageDirectory + 'storagetype.txt', ClientPrefs.data.storageType);
 			ClientPrefs.saveSettings();
-			StorageUtil.initExternalStorageDirectory();
+			var path:String = StorageUtil.initExternalStorageDirectory();
+			CoolUtil.showPopUp('Restart the game to use this folder:\n$path', 'Storage Changed');
 		}
 		#end
 	}
