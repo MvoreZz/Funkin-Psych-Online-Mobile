@@ -14,8 +14,16 @@ import backend.Song;
 import backend.Rating;
 import online.backend.schema.Player;
 import haxe.Http;
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 import online.states.OnlineState;
 import lime.app.Application;
 import io.colyseus.events.EventHandler;

@@ -4,7 +4,11 @@ import online.s3d.View3DHandler;
 import online.GameClient;
 import online.util.ShitUtil;
 import online.substates.PostTextSubstate;
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 import online.network.Leaderboard;
 import haxe.Json;
 import backend.WeekData;

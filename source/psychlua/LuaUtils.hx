@@ -1,7 +1,15 @@
 package psychlua;
 
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 import backend.WeekData;
 import objects.Character;
 import backend.StageData;

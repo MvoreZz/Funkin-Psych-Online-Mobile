@@ -6,8 +6,16 @@ import haxe.Exception;
 import haxe.Json;
 
 #if sys
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 #end
 
 #if LUA_ALLOWED

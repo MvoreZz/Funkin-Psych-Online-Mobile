@@ -11,7 +11,11 @@ import flixel.graphics.frames.FlxAtlasFrames;
 import flx3d.animators.FlxSprite3DAnimator;
 import openfl.Assets;
 import openfl.display.BitmapData;
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 
 class FlxSprite3D extends ObjectContainer3D {
     public var sprite:FlxSprite;

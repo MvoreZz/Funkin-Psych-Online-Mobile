@@ -1,7 +1,11 @@
 package online.gui.sidebar.tabs;
 
 import haxe.io.Path;
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 import haxe.io.Error;
 
 //TODO force kill server and node.exe

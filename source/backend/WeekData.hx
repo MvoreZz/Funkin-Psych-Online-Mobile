@@ -1,8 +1,16 @@
 package backend;
 
 #if MODS_ALLOWED
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 #end
 import lime.utils.Assets;
 import openfl.utils.Assets as OpenFlAssets;
@@ -137,7 +145,7 @@ class WeekData {
 				for (daWeek in listOfWeeks)
 				{
 					var path:String = directory + daWeek + '.json';
-					if(sys.FileSystem.exists(path))
+					if(FileSystem.exists(path))
 					{
 						addWeek(isStoryMode, directories[i] + ':' + daWeek, path, directories[i], i, originalLength);
 					}
@@ -146,7 +154,7 @@ class WeekData {
 				for (file in FileSystem.readDirectory(directory))
 				{
 					var path = haxe.io.Path.join([directory, file]);
-					if (!sys.FileSystem.isDirectory(path) && file.endsWith('.json'))
+					if (!FileSystem.isDirectory(path) && file.endsWith('.json'))
 					{
 						addWeek(isStoryMode, directories[i] + ':' + file.substr(0, file.length - 5), path, directories[i], i, originalLength);
 					}

@@ -1,8 +1,16 @@
 package states;
 
 #if MODS_ALLOWED
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 #end
 
 import objects.AttachedSprite;

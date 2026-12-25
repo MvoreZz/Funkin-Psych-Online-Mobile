@@ -3,7 +3,11 @@ package states.editors;
 import backend.WeekData;
 
 #if MODS_ALLOWED
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 #end
 
 import objects.Character;

@@ -3,8 +3,16 @@ package backend;
 import psychlua.ModchartSprite;
 import json2object.JsonParser;
 #if MODS_ALLOWED
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 #else
 import openfl.utils.Assets;
 #end

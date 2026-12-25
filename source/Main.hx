@@ -22,13 +22,21 @@ import states.TitleState;
 import lime.graphics.Image;
 #end
 
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 
 //crash handler stuff
 import openfl.events.UncaughtErrorEvent;
 import haxe.CallStack;
 import haxe.io.Path;
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 import sys.io.Process;
 
 class FunkinFlxGame extends FlxGame {

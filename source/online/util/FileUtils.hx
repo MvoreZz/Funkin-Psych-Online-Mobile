@@ -1,8 +1,16 @@
 package online.util;
 
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 import haxe.io.Path;
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 
 // can haxe have useful classes like in java please this language is BORING AND UNNERVING
 class FileUtils {

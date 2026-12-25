@@ -4,7 +4,11 @@ import online.states.RoomState.LobbyCharacter;
 import flixel.util.FlxStringUtil;
 import backend.WeekData;
 import flixel.effects.FlxFlicker;
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 import objects.Character;
 import openfl.Lib;
 

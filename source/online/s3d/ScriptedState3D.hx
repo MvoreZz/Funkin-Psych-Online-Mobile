@@ -11,8 +11,16 @@ import away3d.containers.ObjectContainer3D;
 import flixel.input.keyboard.FlxKey;
 import flixel.FlxState;
 import psychlua.PScript;
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 import away3d.cameras.lenses.PerspectiveLens;
 import flx3d.FlxState3D;
 

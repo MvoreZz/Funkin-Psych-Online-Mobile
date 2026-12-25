@@ -12,7 +12,11 @@ import openfl.events.IOErrorEvent;
 import openfl.net.FileFilter;
 import tjson.TJSON as Json;
 #if sys
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 #end
 
 import objects.TypedAlphabet;

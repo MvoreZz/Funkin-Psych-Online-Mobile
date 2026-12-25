@@ -3,8 +3,16 @@ package online.backend;
 import psychlua.FunkinLua;
 import sys.io.FileOutput;
 import sys.io.FileInput;
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 import haxe.io.Path;
 
 class LuaModuleSwap {

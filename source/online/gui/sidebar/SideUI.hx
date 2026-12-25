@@ -2,7 +2,11 @@ package online.gui.sidebar;
 
 import backend.InputFormatter;
 import flixel.input.keyboard.FlxKey;
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 import online.gui.sidebar.tabs.*;
 import online.gui.sidebar.obj.*;
 import online.network.FunkinNetwork;

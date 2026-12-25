@@ -4,7 +4,11 @@ import haxe.io.Path;
 import json2object.JsonParser;
 import backend.Song.SwagSong;
 import lime.ui.FileDialog;
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 import haxe.Json;
 import online.util.vslice.VConstDu;
 

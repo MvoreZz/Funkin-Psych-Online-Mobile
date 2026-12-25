@@ -42,8 +42,16 @@ import substates.Prompt;
 
 #if sys
 import openfl.media.Sound;
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 #end
 
 @:access(flixel.sound.FlxSound._sound)

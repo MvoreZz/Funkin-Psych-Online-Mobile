@@ -17,8 +17,16 @@ import openfl.display.BitmapData;
 import haxe.zip.Reader;
 import haxe.zip.Entry;
 import online.states.SetupModsState;
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 import online.http.URLScraper;
 
 class OnlineMods {

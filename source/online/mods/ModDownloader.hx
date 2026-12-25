@@ -1,10 +1,18 @@
 package online.mods;
 
 import haxe.Exception;
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 import online.mods.GameBanana;
 import online.http.HTTPClient;
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 
 class ModDownloader {
 	public static var downloaders:Array<ModDownloader> = [];

@@ -7,7 +7,11 @@ import flixel.util.FlxStringUtil;
 import states.stages.Spooky;
 import flixel.util.FlxAxes;
 import flixel.addons.display.FlxPieDial;
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 import states.stages.Philly;
 import flixel.FlxSubState;
 import flixel.group.FlxGroup;

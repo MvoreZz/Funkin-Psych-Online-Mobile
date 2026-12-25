@@ -6,7 +6,11 @@ import substates.GameOverSubstate;
 import cutscenes.DialogueBox;
 
 #if MODS_ALLOWED
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
 #else
 import openfl.utils.Assets as OpenFlAssets;
 #end

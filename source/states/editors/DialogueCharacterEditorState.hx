@@ -14,7 +14,11 @@ import openfl.net.FileFilter;
 import tjson.TJSON as Json;
 import lime.system.Clipboard;
 #if sys
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 #end
 
 import objects.TypedAlphabet;

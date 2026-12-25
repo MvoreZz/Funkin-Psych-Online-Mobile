@@ -4,8 +4,16 @@ import haxe.io.Bytes;
 import haxe.crypto.Base64;
 import haxe.io.Path;
 import haxe.Json;
+#if mobile
+import backend.AssetFileSystem as FileSystem;
+#else
 import sys.FileSystem;
+#end
+#if mobile
+import backend.AssetFile as File;
+#else
 import sys.io.File;
+#end
 
 @:unreflective
 class Auth {
