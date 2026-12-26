@@ -190,6 +190,13 @@
       "name": "tink_await",
       "type": "haxelib",
       "version": "0.6.0"
+    },
+    {
+      "name": "hxluau",
+      "type": "git",
+      "dir": null,
+      "ref": "master",
+      "url": "https://github.com/Ajwyunsx/hxluau"
     }
   ]
 }

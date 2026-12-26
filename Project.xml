@@ -38,7 +38,7 @@
 
 	<define name="TOUCH_CONTROLS" if="mobile"/>
 
-	<!-- Required with OpenFL 9.3.3 -->
+	<!-- Required by the ArkoseLabs Lime fork with OpenFL 9.3.3 -->
 	<haxedef name="lime_use_old_deltatime" />
 	<haxedef name="lime_disable_motion_sensors" />
 
@@ -169,9 +169,16 @@
 		<haxelib version="1.3.0" name="hxdiscord_rpc"/>
 	</section>
 
-	<section if="LUA_ALLOWED">
+	<section if="LUA_ALLOWED" unless="mobile">
 		<haxelib version="2.2.0" name="lumod"/>
 		<haxelib version="git" url="https://github.com/Snirozu/linc_luajit" ref="master" name="linc_luajit"/>
+	</section>
+
+	<!-- LuaJIT crashes on Android, so mobile uses Luau. lumod needs LuaJIT and stays desktop only. -->
+	<section if="LUA_ALLOWED">
+		<section if="mobile">
+			<haxelib name="hxluau"/>
+		</section>
 	</section>
 
 	<section if="HSCRIPT_ALLOWED">
