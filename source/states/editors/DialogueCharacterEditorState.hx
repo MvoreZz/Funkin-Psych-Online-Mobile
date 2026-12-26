@@ -514,7 +514,7 @@ class DialogueCharacterEditorState extends MusicBeatState
 
 		if(!blockInput && !animationDropDown.dropPanel.visible) {
 			ClientPrefs.toggleVolumeKeys(true);
-			if(FlxG.keys.justPressed.SPACE && UI_mainbox.selected_tab_id == 'Character') {
+			if((FlxG.keys.justPressed.SPACE || mobile.TouchControls.justPressed('A')) && UI_mainbox.selected_tab_id == 'Character') {
 				character.playAnim(character.jsonFile.animations[curAnim].anim);
 				daText.resetDialogue();
 				updateTextBox();
@@ -523,7 +523,7 @@ class DialogueCharacterEditorState extends MusicBeatState
 			//lots of Ifs lol get trolled
 			var offsetAdd:Int = 1;
 			var speed:Float = 300;
-			if(FlxG.keys.pressed.SHIFT) {
+			if((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Z'))) {
 				speed = 1200;
 				offsetAdd = 10;
 			}
@@ -543,8 +543,8 @@ class DialogueCharacterEditorState extends MusicBeatState
 			if(UI_mainbox.selected_tab_id == 'Animations' && curSelectedAnim != null && character.dialogueAnimations.exists(curSelectedAnim)) {
 				var moved:Bool = false;
 				var animShit:DialogueAnimArray = character.dialogueAnimations.get(curSelectedAnim);
-				var controlArrayLoop:Array<Bool> = [FlxG.keys.justPressed.A, FlxG.keys.justPressed.W, FlxG.keys.justPressed.D, FlxG.keys.justPressed.S];
-				var controlArrayIdle:Array<Bool> = [FlxG.keys.justPressed.LEFT, FlxG.keys.justPressed.UP, FlxG.keys.justPressed.RIGHT, FlxG.keys.justPressed.DOWN];
+				var controlArrayLoop:Array<Bool> = [(FlxG.keys.justPressed.A || mobile.TouchControls.justPressed('LEFT2')), (FlxG.keys.justPressed.W || mobile.TouchControls.justPressed('UP2')), (FlxG.keys.justPressed.D || mobile.TouchControls.justPressed('RIGHT2')), (FlxG.keys.justPressed.S || mobile.TouchControls.justPressed('DOWN2'))];
+				var controlArrayIdle:Array<Bool> = [(FlxG.keys.justPressed.LEFT || mobile.TouchControls.justPressed('LEFT')), (FlxG.keys.justPressed.UP || mobile.TouchControls.justPressed('UP')), (FlxG.keys.justPressed.RIGHT || mobile.TouchControls.justPressed('RIGHT')), (FlxG.keys.justPressed.DOWN || mobile.TouchControls.justPressed('DOWN'))];
 				for (i in 0...controlArrayLoop.length) {
 					if(controlArrayLoop[i]) {
 						if(i % 2 == 1) {
@@ -582,7 +582,7 @@ class DialogueCharacterEditorState extends MusicBeatState
 				camGame.zoom += elapsed * camGame.zoom;
 				if(camGame.zoom > 1) camGame.zoom = 1;
 			}
-			if(FlxG.keys.justPressed.H) {
+			if((FlxG.keys.justPressed.H || mobile.TouchControls.justPressed('Y'))) {
 				if(UI_mainbox.selected_tab_id == 'Animations') {
 					currentGhosts++;
 					if(currentGhosts > 2) currentGhosts = 0;
@@ -595,7 +595,7 @@ class DialogueCharacterEditorState extends MusicBeatState
 					hudGroup.visible = !hudGroup.visible;
 				}
 			}
-			if(FlxG.keys.justPressed.R) {
+			if((FlxG.keys.justPressed.R || mobile.TouchControls.justPressed('X'))) {
 				camGame.zoom = 1;
 				mainGroup.setPosition(0, 0);
 				hudGroup.visible = true;
@@ -637,7 +637,7 @@ class DialogueCharacterEditorState extends MusicBeatState
 			if(UI_mainbox.selected_tab_id == 'Character')
 			{
 				var negaMult:Array<Int> = [1, -1];
-				var controlAnim:Array<Bool> = [FlxG.keys.justPressed.W, FlxG.keys.justPressed.S];
+				var controlAnim:Array<Bool> = [(FlxG.keys.justPressed.W || mobile.TouchControls.justPressed('UP2')), (FlxG.keys.justPressed.S || mobile.TouchControls.justPressed('DOWN2'))];
 
 				if(controlAnim.contains(true))
 				{
@@ -657,7 +657,7 @@ class DialogueCharacterEditorState extends MusicBeatState
 				}
 			}
 
-			if(FlxG.keys.justPressed.ESCAPE) {
+			if((FlxG.keys.justPressed.ESCAPE || mobile.TouchControls.justPressed('B'))) {
 				FlxG.switchState(() -> new states.editors.MasterEditorMenu());
 				states.TitleState.playFreakyMusic();
 				transitioning = true;

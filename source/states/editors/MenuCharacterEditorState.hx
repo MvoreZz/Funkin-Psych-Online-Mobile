@@ -270,32 +270,32 @@ class MenuCharacterEditorState extends MusicBeatState
 
 		if(!blockInput) {
 			ClientPrefs.toggleVolumeKeys(true);
-			if(FlxG.keys.justPressed.ESCAPE) {
+			if((FlxG.keys.justPressed.ESCAPE || mobile.TouchControls.justPressed('B'))) {
 				FlxG.switchState(() -> new states.editors.MasterEditorMenu());
 				states.TitleState.playFreakyMusic();
 			}
 
 			var shiftMult:Int = 1;
-			if(FlxG.keys.pressed.SHIFT) shiftMult = 10;
+			if((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('A'))) shiftMult = 10;
 
-			if(FlxG.keys.justPressed.LEFT) {
+			if((FlxG.keys.justPressed.LEFT || mobile.TouchControls.justPressed('LEFT'))) {
 				characterFile.position[0] += shiftMult;
 				updateOffset();
 			}
-			if(FlxG.keys.justPressed.RIGHT) {
+			if((FlxG.keys.justPressed.RIGHT || mobile.TouchControls.justPressed('RIGHT'))) {
 				characterFile.position[0] -= shiftMult;
 				updateOffset();
 			}
-			if(FlxG.keys.justPressed.UP) {
+			if((FlxG.keys.justPressed.UP || mobile.TouchControls.justPressed('UP'))) {
 				characterFile.position[1] += shiftMult;
 				updateOffset();
 			}
-			if(FlxG.keys.justPressed.DOWN) {
+			if((FlxG.keys.justPressed.DOWN || mobile.TouchControls.justPressed('DOWN'))) {
 				characterFile.position[1] -= shiftMult;
 				updateOffset();
 			}
 
-			if(FlxG.keys.justPressed.SPACE && curTypeSelected == 1) {
+			if((FlxG.keys.justPressed.SPACE || mobile.TouchControls.justPressed('C')) && curTypeSelected == 1) {
 				grpWeekCharacters.members[curTypeSelected].animation.play('confirm', true);
 			}
 		}

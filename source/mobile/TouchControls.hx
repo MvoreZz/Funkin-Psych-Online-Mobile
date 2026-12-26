@@ -15,6 +15,12 @@ class TouchControls
 {
 	#if TOUCH_CONTROLS
 	static var initialized:Bool = false;
+	static var frame:Int = 0;
+	static var touchFrame:Int = -10;
+
+	// A pad that stopped updating keeps reporting justPressed, so only trust it right after a new touch.
+	static function freshTouch():Bool
+		return FlxG.touches.justStarted().length > 0 || frame - touchFrame <= 1;
 	static var binds:Map<String, Array<String>> = null;
 
 	static final layouts:Map<String, Array<String>> = [
@@ -68,6 +74,11 @@ class TouchControls
 	{
 		if (initialized) return;
 		initialized = true;
+		FlxG.signals.postUpdate.add(() ->
+		{
+			if (FlxG.touches.justStarted().length > 0) touchFrame = frame;
+			frame++;
+		});
 		FunkinMobileConfig.init('MobileControls', CoolUtil.getSavePath(), 'assets/mobile/', [
 			['MobilePad/DPadModes', FunkinButtonModes.DPAD],
 			['MobilePad/ActionModes', FunkinButtonModes.ACTION],
@@ -145,7 +156,7 @@ class TouchControls
 		var box = current.hitbox;
 		return switch (type)
 		{
-			case 0: (pad != null && pad.justPressed(ids) == true) || (box != null && box.visible && box.justPressed(ids) == true);
+			case 0: (pad != null && freshTouch() && pad.justPressed(ids) == true) || (box != null && box.visible && box.justPressed(ids) == true);
 			case 1: (pad != null && pad.pressed(ids) == true) || (box != null && box.visible && box.pressed(ids) == true);
 			default: (pad != null && pad.justReleased(ids) == true) || (box != null && box.visible && box.justReleased(ids) == true);
 		}
@@ -162,7 +173,7 @@ class TouchControls
 		return #if TOUCH_CONTROLS check(key, 2) #else false #end;
 
 	public static function justPressed(button:String):Bool
-		return #if TOUCH_CONTROLS manager()?.mobilePad?.justPressed(button) == true #else false #end;
+		return #if TOUCH_CONTROLS freshTouch() && manager()?.mobilePad?.justPressed(button) == true #else false #end;
 
 	public static function pressed(button:String):Bool
 		return #if TOUCH_CONTROLS manager()?.mobilePad?.pressed(button) == true #else false #end;

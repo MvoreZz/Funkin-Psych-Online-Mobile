@@ -336,17 +336,17 @@ class DialogueEditorState extends MusicBeatState
 
 		if(!blockInput) {
 			ClientPrefs.toggleVolumeKeys(true);
-			if(FlxG.keys.justPressed.SPACE) {
+			if((FlxG.keys.justPressed.SPACE || mobile.TouchControls.justPressed('Y'))) {
 				reloadText(false);
 			}
-			if(FlxG.keys.justPressed.ESCAPE) {
+			if((FlxG.keys.justPressed.ESCAPE || mobile.TouchControls.justPressed('B'))) {
 				FlxG.switchState(() -> new states.editors.MasterEditorMenu());
 				states.TitleState.playFreakyMusic();
 				transitioning = true;
 			}
 			var negaMult:Array<Int> = [1, -1];
-			var controlAnim:Array<Bool> = [FlxG.keys.justPressed.W, FlxG.keys.justPressed.S];
-			var controlText:Array<Bool> = [FlxG.keys.justPressed.D, FlxG.keys.justPressed.A];
+			var controlAnim:Array<Bool> = [(FlxG.keys.justPressed.W || mobile.TouchControls.justPressed('UP')), (FlxG.keys.justPressed.S || mobile.TouchControls.justPressed('DOWN'))];
+			var controlText:Array<Bool> = [(FlxG.keys.justPressed.D || mobile.TouchControls.justPressed('RIGHT')), (FlxG.keys.justPressed.A || mobile.TouchControls.justPressed('LEFT'))];
 			for (i in 0...controlAnim.length) {
 				if(controlAnim[i] && character.jsonFile.animations.length > 0) {
 					curAnim -= negaMult[i];
@@ -365,7 +365,7 @@ class DialogueEditorState extends MusicBeatState
 				}
 			}
 
-			if(FlxG.keys.justPressed.O) {
+			if((FlxG.keys.justPressed.O || mobile.TouchControls.justPressed('A'))) {
 				dialogueFile.dialogue.remove(dialogueFile.dialogue[curSelected]);
 				if(dialogueFile.dialogue.length < 1) //You deleted everything, dumbo!
 				{
@@ -374,7 +374,7 @@ class DialogueEditorState extends MusicBeatState
 					];
 				}
 				changeText();
-			} else if(FlxG.keys.justPressed.P) {
+			} else if((FlxG.keys.justPressed.P || mobile.TouchControls.justPressed('X'))) {
 				dialogueFile.dialogue.insert(curSelected + 1, copyDefaultLine());
 				changeText(1);
 			}

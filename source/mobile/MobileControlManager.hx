@@ -57,8 +57,10 @@ class MobileControlManager implements IFlxDestroyable {
 
 		if(mobilePadCam != null)
 		{
-			FlxG.cameras.remove(mobilePadCam);
-			mobilePadCam = FlxDestroyUtil.destroy(mobilePadCam);
+			// A state switch already destroys every camera; destroying it twice is unsafe.
+			if (FlxG.cameras.list.indexOf(mobilePadCam) != -1)
+				FlxG.cameras.remove(mobilePadCam);
+			mobilePadCam = null;
 		}
 	}
 
@@ -94,8 +96,10 @@ class MobileControlManager implements IFlxDestroyable {
 
 		if(hitboxCam != null)
 		{
-			FlxG.cameras.remove(hitboxCam);
-			hitboxCam = FlxDestroyUtil.destroy(hitboxCam);
+			// A state switch already destroys every camera; destroying it twice is unsafe.
+			if (FlxG.cameras.list.indexOf(hitboxCam) != -1)
+				FlxG.cameras.remove(hitboxCam);
+			hitboxCam = null;
 		}
 	}
 
@@ -130,8 +134,10 @@ class MobileControlManager implements IFlxDestroyable {
 
 		if(joyStickCam != null)
 		{
-			FlxG.cameras.remove(joyStickCam);
-			joyStickCam = FlxDestroyUtil.destroy(joyStickCam);
+			// A state switch already destroys every camera; destroying it twice is unsafe.
+			if (FlxG.cameras.list.indexOf(joyStickCam) != -1)
+				FlxG.cameras.remove(joyStickCam);
+			joyStickCam = null;
 		}
 	}
 

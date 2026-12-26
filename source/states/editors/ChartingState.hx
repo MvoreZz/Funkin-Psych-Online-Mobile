@@ -1742,7 +1742,7 @@ class ChartingState extends MusicBeatState
 				&& FlxG.mouse.y < gridBG.y + (GRID_SIZE * getSectionBeats() * 4) * zoomList[curZoom]) {
 				dummyArrow.visible = true;
 				dummyArrow.x = Math.floor(FlxG.mouse.x / GRID_SIZE) * GRID_SIZE;
-				if (FlxG.keys.pressed.SHIFT)
+				if ((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Y')))
 					dummyArrow.y = FlxG.mouse.y;
 				else {
 					var gridmult = GRID_SIZE / (quantization / 16);
@@ -1788,7 +1788,7 @@ class ChartingState extends MusicBeatState
 				
 				if (mouseAction == RIGHT_PRESSING && curSelectedNote != null && curSelectedNote[1] > -1) {
 					var mouseSus = getStrumTime(FlxG.mouse.y * zoomList[curZoom]) + sectionStartTime() - curSelectedNote[0] - Conductor.stepCrochet;
-					var newMouseSus = mouseSus - (!FlxG.keys.pressed.SHIFT ? mouseSus % Conductor.stepCrochet : 0);
+					var newMouseSus = mouseSus - (!(FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Y')) ? mouseSus % Conductor.stepCrochet : 0);
 					if (newMouseSus != curSelectedNote[2])
 						changeNoteSustain(newMouseSus, true);
 				}
@@ -1841,7 +1841,7 @@ class ChartingState extends MusicBeatState
 
 		if (!blockInput)
 		{
-			if (FlxG.keys.justPressed.ESCAPE && false)
+			if ((FlxG.keys.justPressed.ESCAPE || mobile.TouchControls.justPressed('C')) && false)
 			{
 				FlxG.sound.music.pause();
 				for (v in [vocals, opponentVocals]) {
@@ -1855,7 +1855,7 @@ class ChartingState extends MusicBeatState
 				playtestingOnComplete = FlxG.sound.music.onComplete;
 				openSubState(new states.editors.EditorPlayState(playbackSpeed));
 			}
-			if (FlxG.keys.justPressed.ENTER)
+			if ((FlxG.keys.justPressed.ENTER || mobile.TouchControls.justPressed('A')))
 			{
 				autosaveSong();
 				FlxG.mouse.visible = false;
@@ -1872,18 +1872,18 @@ class ChartingState extends MusicBeatState
 			}
 
 			if(curSelectedNote != null && curSelectedNote[1] > -1) {
-				if (FlxG.keys.justPressed.E)
+				if ((FlxG.keys.justPressed.E || mobile.TouchControls.justPressed('DOWN2')))
 				{
 					changeNoteSustain(Conductor.stepCrochet);
 				}
-				if (FlxG.keys.justPressed.Q)
+				if ((FlxG.keys.justPressed.Q || mobile.TouchControls.justPressed('UP2')))
 				{
 					changeNoteSustain(-Conductor.stepCrochet);
 				}
 			}
 
 
-			if (FlxG.keys.justPressed.BACKSPACE) {
+			if ((FlxG.keys.justPressed.BACKSPACE || mobile.TouchControls.justPressed('B'))) {
 				// Protect against lost data when quickly leaving the chart editor.
 				autosaveSong();
 				PlayState.chartingMode = false;
@@ -1893,22 +1893,22 @@ class ChartingState extends MusicBeatState
 				return;
 			}
 
-			if(FlxG.keys.justPressed.Z && FlxG.keys.pressed.CONTROL) {
+			if((FlxG.keys.justPressed.Z || mobile.TouchControls.justPressed('V') || mobile.TouchControls.justPressed('Z')) && FlxG.keys.pressed.CONTROL) {
 				undo();
 			}
 
-			if(FlxG.keys.justPressed.Z && curZoom > 0 && !FlxG.keys.pressed.CONTROL) {
+			if((FlxG.keys.justPressed.Z || mobile.TouchControls.justPressed('V') || mobile.TouchControls.justPressed('Z')) && curZoom > 0 && !FlxG.keys.pressed.CONTROL) {
 				--curZoom;
 				updateZoom();
 			}
-			if(FlxG.keys.justPressed.X && curZoom < zoomList.length-1) {
+			if((FlxG.keys.justPressed.X || mobile.TouchControls.justPressed('D')) && curZoom < zoomList.length-1) {
 				curZoom++;
 				updateZoom();
 			}
 
 			if (FlxG.keys.justPressed.TAB)
 			{
-				if (FlxG.keys.pressed.SHIFT)
+				if ((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Y')))
 				{
 					UI_box.selected_tab -= 1;
 					if (UI_box.selected_tab < 0)
@@ -1922,7 +1922,7 @@ class ChartingState extends MusicBeatState
 				}
 			}
 
-			if (FlxG.keys.justPressed.SPACE)
+			if ((FlxG.keys.justPressed.SPACE || mobile.TouchControls.justPressed('X')))
 			{
 				if (FlxG.sound.music.playing)
 				{
@@ -1947,7 +1947,7 @@ class ChartingState extends MusicBeatState
 
 			if (!FlxG.keys.pressed.ALT && FlxG.keys.justPressed.R)
 			{
-				if (FlxG.keys.pressed.SHIFT)
+				if ((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Y')))
 					resetSection(true);
 				else
 					resetSection();
@@ -1984,17 +1984,17 @@ class ChartingState extends MusicBeatState
 
 
 
-			if (FlxG.keys.pressed.W || FlxG.keys.pressed.S)
+			if ((FlxG.keys.pressed.W || mobile.TouchControls.pressed('UP')) || (FlxG.keys.pressed.S || mobile.TouchControls.pressed('DOWN')))
 			{
 				FlxG.sound.music.pause();
 
 				var holdingShift:Float = 1;
 				if (FlxG.keys.pressed.CONTROL) holdingShift = 0.25;
-				else if (FlxG.keys.pressed.SHIFT) holdingShift = 4;
+				else if ((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Y'))) holdingShift = 4;
 
 				var daTime:Float = 700 * FlxG.elapsed * holdingShift;
 
-				if (FlxG.keys.pressed.W)
+				if ((FlxG.keys.pressed.W || mobile.TouchControls.pressed('UP')))
 				{
 					FlxG.sound.music.time -= daTime;
 				}
@@ -2030,7 +2030,7 @@ class ChartingState extends MusicBeatState
 
 			var style = currentType;
 
-			if (FlxG.keys.pressed.SHIFT){
+			if ((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Y'))){
 				style = 3;
 			}
 
@@ -2126,19 +2126,19 @@ class ChartingState extends MusicBeatState
 				}
 			}
 			var shiftThing:Int = 1;
-			if (FlxG.keys.pressed.SHIFT)
+			if ((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Y')))
 				shiftThing = 4;
 
-			if (FlxG.keys.justPressed.D)
+			if ((FlxG.keys.justPressed.D || mobile.TouchControls.justPressed('RIGHT')))
 				changeSection(curSec + shiftThing);
-			if (FlxG.keys.justPressed.A) {
+			if ((FlxG.keys.justPressed.A || mobile.TouchControls.justPressed('LEFT'))) {
 				if(curSec <= 0) {
 					changeSection(_song.notes.length-1);
 				} else {
 					changeSection(curSec - shiftThing);
 				}
 			}
-		} else if (FlxG.keys.justPressed.ENTER) {
+		} else if ((FlxG.keys.justPressed.ENTER || mobile.TouchControls.justPressed('A'))) {
 			for (i in 0...blockPressWhileTypingOn.length) {
 				if(blockPressWhileTypingOn[i].hasFocus) {
 					blockPressWhileTypingOn[i].hasFocus = false;
@@ -2166,7 +2166,7 @@ class ChartingState extends MusicBeatState
 		}
 
 		// PLAYBACK SPEED CONTROLS //
-		var holdingShift = FlxG.keys.pressed.SHIFT;
+		var holdingShift = (FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('Y'));
 		var holdingLB = FlxG.keys.pressed.LBRACKET;
 		var holdingRB = FlxG.keys.pressed.RBRACKET;
 		var pressedLB = FlxG.keys.justPressed.LBRACKET;

@@ -1362,7 +1362,7 @@ class CharacterEditorState extends MusicBeatState {
 		ClientPrefs.toggleVolumeKeys(true);
 
 		if (!charDropDown.dropPanel.visible) {
-			if (FlxG.keys.justPressed.ESCAPE) {
+			if ((FlxG.keys.justPressed.ESCAPE || mobile.TouchControls.justPressed('B'))) {
 				if (goToSkins) {
 					FlxG.switchState(() -> new SkinsState());
 				}
@@ -1377,46 +1377,46 @@ class CharacterEditorState extends MusicBeatState {
 				return;
 			}
 
-			if (FlxG.keys.justPressed.R) {
+			if ((FlxG.keys.justPressed.R || mobile.TouchControls.justPressed('Z'))) {
 				FlxG.camera.zoom = 1;
 				updateCamPointerZoom();
 			}
 
-			if (FlxG.keys.pressed.E && FlxG.camera.zoom < 3) {
+			if ((FlxG.keys.pressed.E || mobile.TouchControls.pressed('X')) && FlxG.camera.zoom < 3) {
 				FlxG.camera.zoom += elapsed * FlxG.camera.zoom;
 				if (FlxG.camera.zoom > 3)
 					FlxG.camera.zoom = 3;
 				updateCamPointerZoom();
 			}
-			if (FlxG.keys.pressed.Q && FlxG.camera.zoom > 0.1) {
+			if ((FlxG.keys.pressed.Q || mobile.TouchControls.pressed('Y')) && FlxG.camera.zoom > 0.1) {
 				FlxG.camera.zoom -= elapsed * FlxG.camera.zoom;
 				if (FlxG.camera.zoom < 0.1)
 					FlxG.camera.zoom = 0.1;
 				updateCamPointerZoom();
 			}
 
-			if (FlxG.keys.pressed.I || FlxG.keys.pressed.J || FlxG.keys.pressed.K || FlxG.keys.pressed.L) {
+			if ((FlxG.keys.pressed.I || (mobile.TouchControls.pressed('G') && mobile.TouchControls.pressed('UP'))) || (FlxG.keys.pressed.J || (mobile.TouchControls.pressed('G') && mobile.TouchControls.pressed('LEFT'))) || (FlxG.keys.pressed.K || (mobile.TouchControls.pressed('G') && mobile.TouchControls.pressed('DOWN'))) || (FlxG.keys.pressed.L || (mobile.TouchControls.pressed('G') && mobile.TouchControls.pressed('RIGHT')))) {
 				var addToCam:Float = 500 * elapsed;
-				if (FlxG.keys.pressed.SHIFT)
+				if ((FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('C')))
 					addToCam *= 4;
 
-				if (FlxG.keys.pressed.I)
+				if ((FlxG.keys.pressed.I || (mobile.TouchControls.pressed('G') && mobile.TouchControls.pressed('UP'))))
 					camFollow.y -= addToCam;
-				else if (FlxG.keys.pressed.K)
+				else if ((FlxG.keys.pressed.K || (mobile.TouchControls.pressed('G') && mobile.TouchControls.pressed('DOWN'))))
 					camFollow.y += addToCam;
 
-				if (FlxG.keys.pressed.J)
+				if ((FlxG.keys.pressed.J || (mobile.TouchControls.pressed('G') && mobile.TouchControls.pressed('LEFT'))))
 					camFollow.x -= addToCam;
-				else if (FlxG.keys.pressed.L)
+				else if ((FlxG.keys.pressed.L || (mobile.TouchControls.pressed('G') && mobile.TouchControls.pressed('RIGHT'))))
 					camFollow.x += addToCam;
 			}
 
 			if (char.animationsArray.length > 0) {
-				if (FlxG.keys.justPressed.W) {
+				if ((FlxG.keys.justPressed.W || mobile.TouchControls.justPressed('V'))) {
 					curAnim -= 1;
 				}
 
-				if (FlxG.keys.justPressed.S) {
+				if ((FlxG.keys.justPressed.S || mobile.TouchControls.justPressed('D'))) {
 					curAnim += 1;
 				}
 
@@ -1426,11 +1426,11 @@ class CharacterEditorState extends MusicBeatState {
 				if (curAnim >= char.animationsArray.length)
 					curAnim = 0;
 
-				if (FlxG.keys.justPressed.S || FlxG.keys.justPressed.W || FlxG.keys.justPressed.SPACE) {
+				if ((FlxG.keys.justPressed.S || mobile.TouchControls.justPressed('D')) || (FlxG.keys.justPressed.W || mobile.TouchControls.justPressed('V')) || FlxG.keys.justPressed.SPACE) {
 					char.playAnim(char.animationsArray[curAnim].anim, true);
 					genBoyOffsets();
 				}
-				if (FlxG.keys.justPressed.T) {
+				if ((FlxG.keys.justPressed.T || mobile.TouchControls.justPressed('A'))) {
 					char.animationsArray[curAnim].offsets = [0, 0];
 
 					char.addOffset(char.animationsArray[curAnim].anim, char.animationsArray[curAnim].offsets[0], char.animationsArray[curAnim].offsets[1]);
@@ -1439,15 +1439,15 @@ class CharacterEditorState extends MusicBeatState {
 				}
 
 				var controlArray:Array<Bool> = [
-					FlxG.keys.justPressed.LEFT,
-					FlxG.keys.justPressed.RIGHT,
-					FlxG.keys.justPressed.UP,
-					FlxG.keys.justPressed.DOWN
+					(FlxG.keys.justPressed.LEFT || (!mobile.TouchControls.pressed('G') && mobile.TouchControls.justPressed('LEFT'))),
+					(FlxG.keys.justPressed.RIGHT || (!mobile.TouchControls.pressed('G') && mobile.TouchControls.justPressed('RIGHT'))),
+					(FlxG.keys.justPressed.UP || (!mobile.TouchControls.pressed('G') && mobile.TouchControls.justPressed('UP'))),
+					(FlxG.keys.justPressed.DOWN || (!mobile.TouchControls.pressed('G') && mobile.TouchControls.justPressed('DOWN')))
 				];
 
 				for (i in 0...controlArray.length) {
 					if (controlArray[i]) {
-						var holdShift = FlxG.keys.pressed.SHIFT;
+						var holdShift = (FlxG.keys.pressed.SHIFT || mobile.TouchControls.pressed('C'));
 						var multiplier = 1;
 						if (holdShift)
 							multiplier = 10;
