@@ -2,14 +2,19 @@ package backend;
 
 import online.gui.Alert;
 import flixel.FlxBasic;
+// grig.midi does not compile for iOS (CoreAudio/HostTime.h is macOS only), so MIDI input is off there.
+#if !ios
 import grig.midi.MidiIn;
 import grig.midi.MidiMessage;
+#end
 import sys.thread.Mutex;
 
 // the most autistic class i've made so far in my life
 
 class MidiControls extends FlxBasic {
+	#if !ios
 	static var midiInput:MidiIn;
+	#end
 
     function new() {
         super();
@@ -18,6 +23,9 @@ class MidiControls extends FlxBasic {
     }
 
     public static function init(?announce:Bool = false) {
+		#if ios
+		if (announce) Alert.alert('MIDI is not supported on iOS');
+		#else
         try {
             if (midiInput != null) {
                 midiInput.closePort();
@@ -48,8 +56,10 @@ class MidiControls extends FlxBasic {
 		catch (exc) {
             if (exc != null && announce) Alert.alert(exc.toString());
 		}
+		#end
     }
 
+    #if !ios
     static function onMidiInput(message:MidiMessage, _:Float) {
 		var type = message.messageType;
 		var note:Int = message.byte2 ?? 0;
@@ -64,6 +74,7 @@ class MidiControls extends FlxBasic {
         }
         _mutex.release();
 	}
+    #end
 
     static var _mutex:Mutex = new Mutex();
 
