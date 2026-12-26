@@ -18,7 +18,7 @@ import haxe.io.Path;
 class LuaModuleSwap {
 	static final DAY_IN_MS = 1000 * 60 * 60 * 24;
 
-	public static function doLua(lua:llua.State, originPath:String, ?stopFunc:Void->Void) {
+	public static function doLua(lua:State, originPath:String, ?stopFunc:Void->Void) {
 		originPath = Path.normalize(originPath);
 
 		var launchTime:Float = haxe.Timer.stamp();
@@ -402,13 +402,15 @@ class LuaModuleSwap {
 		set(lua, 'debug', null);
 	}
 
-	static function set(lua:llua.State, name:String, value:Dynamic) {
+	static function set(lua:State, name:String, value:Dynamic) {
 		if (Reflect.isFunction(value)) {
 			Lua_helper.add_callback(lua, name, value);
 			return;
 		}
 
+		#if !mobile
 		Convert.enableUnsupportedTraces = true;
+		#end
 		Convert.toLua(lua, value);
 		Lua.setglobal(lua, name);
 	}

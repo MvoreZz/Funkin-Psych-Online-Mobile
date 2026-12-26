@@ -6,8 +6,13 @@ import backend.Discord;
 
 //Psych
 #if LUA_ALLOWED
+#if mobile
+import luau.*;
+import luau.Lua;
+#else
 import llua.*;
 import llua.Lua;
+#end
 #end
 
 #if ACHIEVEMENTS_ALLOWED

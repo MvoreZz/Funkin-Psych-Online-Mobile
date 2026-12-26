@@ -6,8 +6,13 @@ import lime.ui.Haptic;
 import states.PlayState;
 import mobile.ScreenUtil;
 #if LUA_ALLOWED
+#if mobile
+import luau.*;
+import luau.Lua;
+#else
 import llua.*;
 import llua.Lua;
+#end
 #end
 #if android
 import android.Tools as AndroidTools;

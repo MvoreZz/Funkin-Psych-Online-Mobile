@@ -90,7 +90,9 @@ class FunkinLua {
 		#end
 		lua = LuaL.newstate();
 
+		#if !mobile
 		Convert.enableUnsupportedTraces = true;
+		#end
 
 		//load default lua libs
 		LuaL.openlibs(lua);
@@ -128,7 +130,7 @@ class FunkinLua {
 		var resultStr:String = null;
 		if (fallbackFields) {
 			if(!isString)
-				result = LuaL.loadfile(lua, scriptName);
+				result = #if mobile LuaL.loadstring(lua, backend.AssetFile.getContent(scriptName)) #else LuaL.loadfile(lua, scriptName) #end;
 			else
 				result = LuaL.loadstring(lua, scriptName);
 
@@ -191,13 +193,17 @@ class FunkinLua {
 			Lua.setfield(lua, mtIndex, "__newindex");
 
 			Lua.setmetatable(lua, envIndex);
+			#if mobile
+			Lua.pop(lua, 1); // Luau has no setfenv: drop the environment table
+			#else
 			Lua.lua_setfenv(lua, -2);
+			#end
 
 			result = Lua.pcall(lua, 0, 0, 0);
 		}
 		else {
 			if(!isString)
-				result = LuaL.dofile(lua, scriptName);
+				result = #if mobile LuaL.dostring(lua, backend.AssetFile.getContent(scriptName)) #else LuaL.dofile(lua, scriptName) #end;
 			else
 				result = LuaL.dostring(lua, scriptName);
 
@@ -308,8 +314,10 @@ class FunkinLua {
 		// 	Lua.error(lua);
 		// } catch (exc) {}
 
+		#if !mobile
 		LuaJIT.setmode(lua, 0, LuaJIT.LUAJIT_MODE_FLUSH); // does this do anything?
 		Lua_helper.stateStorage.clear(lua);
+		#end
 		callbacks = null;
 
 		Lua.close(lua);

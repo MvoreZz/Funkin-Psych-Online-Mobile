@@ -7,7 +7,7 @@ class CallbackHandler
 		var args:Array<Dynamic> = [];
 		try
 		{
-			var cbf:Dynamic = Lua_helper.stateStorage[l].callbacks.get(fname);
+			var cbf:Dynamic = #if mobile Lua_helper.callbacks.get(fname) #else Lua_helper.stateStorage[l].callbacks.get(fname) #end;
 
 			//Local functions have the lowest priority
 			//This is to prevent a "for" loop being called in every single operation,
