@@ -30,7 +30,6 @@ class TouchControls
 		'substates.PauseSubState' => ['FULL', 'A_B'],
 		'substates.Prompt' => ['LEFT_RIGHT', 'A_B'],
 		'substates.PromptSubState' => ['LEFT_RIGHT', 'A_B'],
-		'states.MainMenuState' => ['UP_DOWN', 'A_B_E'],
 		'states.FreeplayState' => ['FULL', 'FREEPLAY'],
 		'states.StoryMenuState' => ['FULL', 'A_B_X_Y'],
 		'states.FlashingState' => ['NONE', 'A_B'],
