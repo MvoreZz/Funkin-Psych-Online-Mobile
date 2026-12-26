@@ -125,6 +125,11 @@ jobs:
               print("no conditional <application> tag found in .haxelib")
           PY
 
+      - name: Patch Luau library
+        if: ${{ contains(inputs.buildArgs, 'android') }}
+        shell: bash
+        run: python3 .github/scripts/patch_hxluau.py
+
       - name: Compile
         run: haxelib run lime build ${{ inputs.buildArgs }}
 
