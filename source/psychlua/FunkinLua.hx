@@ -89,6 +89,10 @@ class FunkinLua {
 		backend.LuaGuard.begin(scriptName);
 		#end
 		lua = LuaL.newstate();
+		#if mobile
+		// Psych scripts change globals all the time; Luau's higher optimization level assumes they never do.
+		LuaL.setCompileOptions(1, 1, 0);
+		#end
 
 		#if !mobile
 		Convert.enableUnsupportedTraces = true;
@@ -280,6 +284,10 @@ class FunkinLua {
 			return result;
 		}
 		catch (e:Dynamic) {
+			#if mobile
+			// Drop whatever the failed call left behind so the stack cannot overflow.
+			if (lua != null) Lua.settop(lua, 0);
+			#end
 			luaTrace('Lua (${scriptName}): ' + e);
 		}
 		#end

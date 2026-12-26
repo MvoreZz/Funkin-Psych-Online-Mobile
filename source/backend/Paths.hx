@@ -325,7 +325,21 @@ class Paths
 		}
 		// found in the mods files
 		else if (FileSystem.exists(file))
+		{
+			#if mobile
+			// The async file loader cannot see mod folders or packaged mods on Android, so read the bytes.
+			try {
+				var bitmap:BitmapData = BitmapData.fromBytes(backend.AssetFile.getBytes(file));
+				return bitmap == null ? null : Future.withValue(bitmap);
+			}
+			catch (e:Dynamic) {
+				trace('asyncBitmap failed: $file $e');
+				return null;
+			}
+			#else
 			return BitmapData.loadFromFile(file);
+			#end
+		}
 		// load from assets
 		else
 		#end
@@ -401,7 +415,7 @@ class Paths
 		#if MODS_ALLOWED
 		var file:String = modsFont(key);
 		if(FileSystem.exists(file)) {
-			return file;
+			return backend.DiskPath.resolve(file);
 		}
 		#end
 		return 'assets/fonts/$key';

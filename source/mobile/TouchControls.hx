@@ -54,7 +54,6 @@ class TouchControls
 		'online.states.SetupModsState' => ['UP_DOWN', 'A_B_C'],
 		'online.states.OnlineOptionsState' => ['UP_DOWN', 'A_B'],
 		'online.states.ResultsState' => ['NONE', 'B_C_T'],
-		'online.states.ResultsSoloState' => ['NONE', 'A_B'],
 		'online.substates.RoomSettingsSubstate' => ['UP_DOWN', 'A_B'],
 		'online.substates.SelectStageSubstate' => ['LEFT_RIGHT', 'A_B'],
 		'online.substates.SelectDownloadSubstate' => ['UP_DOWN', 'A_B'],
@@ -92,6 +91,9 @@ class TouchControls
 		var action:String = layout[1];
 		if (action == 'FREEPLAY' && online.GameClient.isConnected()) action = 'FREEPLAY_ONLINE';
 		manager.addMobilePad(layout[0], action);
+		// Results are left by tapping the screen; chat and taunt buttons stay.
+		if (Type.getClassName(Type.getClass(target)) == 'online.states.ResultsState')
+			manager.mobilePad.getButton('buttonB')?.kill();
 		manager.addMobilePadCamera();
 	}
 
