@@ -2276,13 +2276,13 @@ class ChartingState extends MusicBeatState
 		audioBuffers[0] = null;
 		#if MODS_ALLOWED
 		if(FileSystem.exists(Paths.modFolders('songs/' + currentSongName + '/Inst.ogg'))) {
-			audioBuffers[0] = AudioBuffer.fromFile(Paths.modFolders('songs/' + currentSongName + '/Inst.ogg'));
+			audioBuffers[0] = AudioBuffer.fromFile(backend.DiskPath.resolve(Paths.modFolders('songs/' + currentSongName + '/Inst.ogg')));
 			//Log.trace('Custom vocals found');
 		}
 		else { #end
 			var leVocals:String = Paths.getPath(currentSongName + '/Inst.' + Paths.SOUND_EXT, SOUND, 'songs');
 			if (OpenFlAssets.exists(leVocals)) { //Vanilla inst
-				audioBuffers[0] = AudioBuffer.fromFile('./' + leVocals.substr(6));
+				audioBuffers[0] = AudioBuffer.fromFile(backend.DiskPath.resolve(leVocals.substr(6)));
 				//Log.trace('Inst found');
 			}
 		#if MODS_ALLOWED
@@ -2295,12 +2295,12 @@ class ChartingState extends MusicBeatState
 		audioBuffers[1] = null;
 		#if MODS_ALLOWED
 		if(FileSystem.exists(Paths.modFolders('songs/' + currentSongName + '/Voices.ogg'))) {
-			audioBuffers[1] = AudioBuffer.fromFile(Paths.modFolders('songs/' + currentSongName + '/Voices.ogg'));
+			audioBuffers[1] = AudioBuffer.fromFile(backend.DiskPath.resolve(Paths.modFolders('songs/' + currentSongName + '/Voices.ogg')));
 			//Log.trace('Custom vocals found');
 		} else { #end
 			var leVocals:String = Paths.getPath(currentSongName + '/Voices.' + Paths.SOUND_EXT, SOUND, 'songs');
 			if (OpenFlAssets.exists(leVocals)) { //Vanilla voices
-				audioBuffers[1] = AudioBuffer.fromFile('./' + leVocals.substr(6));
+				audioBuffers[1] = AudioBuffer.fromFile(backend.DiskPath.resolve(leVocals.substr(6)));
 				//Log.trace('Voices found, LETS FUCKING GOOOO');
 			}
 		#if MODS_ALLOWED

@@ -8,6 +8,16 @@ class MusicBeatSubstate extends FlxSubState
 	public var mobileManager:mobile.MobileControlManager;
 	#end
 
+	#if TOUCH_CONTROLS
+	override function draw()
+	{
+		// Only the pad that receives input is shown, so a substate's pad does not overlap its parent's.
+		if (mobileManager != null && mobileManager.mobilePad != null)
+			mobileManager.mobilePad.visible = mobile.TouchControls.manager() == mobileManager;
+		super.draw();
+	}
+	#end
+
 	override function destroy()
 	{
 		#if TOUCH_CONTROLS

@@ -122,7 +122,7 @@ class FlxSprite3D extends ObjectContainer3D {
 		}
 		catch (exc) {}
 		if (bitmap == null && FileSystem.exists(graphic.key)) {
-			bitmap = BitmapData.fromFile(graphic.key);
+			bitmap = BitmapData.fromFile(backend.DiskPath.resolve(graphic.key));
 		}
 		usedBitmaps.set(graphic.key, bitmap ?? sprite.pixels);
 		return bitmap;

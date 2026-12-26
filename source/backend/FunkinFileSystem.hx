@@ -143,7 +143,7 @@ class FunkinFileSystem
 			#if sys
 			else if(FileSystem.exists(path))
 			{
-				buffer = AudioBuffer.fromFile(path);
+				buffer = AudioBuffer.fromFile(backend.DiskPath.resolve(path));
 			}
 			#end
 
@@ -187,7 +187,7 @@ class FunkinFileSystem
 			#if sys
 			else if(FileSystem.exists(path))
 			{
-				image = Image.fromFile(path);
+				image = Image.fromFile(backend.DiskPath.resolve(path));
 			}
 			#end
 

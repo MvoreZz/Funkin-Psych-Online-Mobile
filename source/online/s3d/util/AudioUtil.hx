@@ -8,7 +8,7 @@ import lime.utils.UInt8Array;
 class AudioUtil {
     // stereo audios can't be panned with SoundTransform3D so we have to convert it to mono
     public static function loadMonoSound(path:String):Sound {
-        final buffer:AudioBuffer = AudioBuffer.fromFile(path);
+        final buffer:AudioBuffer = AudioBuffer.fromFile(backend.DiskPath.resolve(path));
         if (buffer == null)
             return null;
         if (buffer.channels != 2 || buffer.data == null)

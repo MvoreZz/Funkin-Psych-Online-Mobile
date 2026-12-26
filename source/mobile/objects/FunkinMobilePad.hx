@@ -23,15 +23,17 @@ class FunkinMobilePad extends MobilePad {
 		#if MODS_ALLOWED
 		final modsPath:String = Paths.modFolders('mobile/MobilePad/Textures/$framePath.png');
 		if(FunkinFileSystem.exists(modsPath))
-			frames = FlxGraphic.fromBitmapData(FunkinFileSystem.getBitmapData(modsPath));
+			frames = FlxGraphic.fromBitmapData(FunkinFileSystem.getBitmapData(modsPath), true);
 		else #end if(Assets.exists(path))
-			frames = FlxGraphic.fromBitmapData(Assets.getBitmapData(path));
+			frames = FlxGraphic.fromBitmapData(Assets.getBitmapData(path, false), true);
 		else if(Assets.exists('mobile/MobilePad/Textures/$framePath.png')) // textures embedded by mobile-controls
-			frames = FlxGraphic.fromBitmapData(Assets.getBitmapData('mobile/MobilePad/Textures/$framePath.png'));
+			frames = FlxGraphic.fromBitmapData(Assets.getBitmapData('mobile/MobilePad/Textures/$framePath.png', false), true);
 		else
-			frames = FlxGraphic.fromBitmapData(Assets.getBitmapData('mobile/MobilePad/Textures/default.png'));
+			frames = FlxGraphic.fromBitmapData(Assets.getBitmapData('mobile/MobilePad/Textures/default.png', false), true);
 
 		var button = new MobileButton(x, y, returned);
+		// A finger still held from the previous screen must not press the new button.
+		button.allowSwiping = false;
 		button.scale.set(scale, scale);
 		button.frames = FlxTileFrames.fromGraphic(frames, FlxPoint.get(Std.int(frames.width / 2), frames.height));
 

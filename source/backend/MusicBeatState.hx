@@ -10,6 +10,30 @@ class MusicBeatState extends FlxUIState
 	public var mobileManager:mobile.MobileControlManager;
 	#end
 
+	#if TOUCH_CONTROLS
+	// A destroyed FlxSound left in this list crashes the next FlxG.sound.play() that recycles it.
+	@:access(flixel.sound.FlxSound)
+	function removeDestroyedSounds()
+	{
+		var sounds = FlxG.sound.list;
+		var i = sounds.members.length;
+		while (i-- > 0)
+		{
+			var sound = sounds.members[i];
+			if (sound != null && sound._transform == null)
+				sounds.remove(sound, true);
+		}
+	}
+
+	override function draw()
+	{
+		// Only the pad that receives input is shown, so a substate's pad does not overlap its parent's.
+		if (mobileManager != null && mobileManager.mobilePad != null)
+			mobileManager.mobilePad.visible = mobile.TouchControls.manager() == mobileManager;
+		super.draw();
+	}
+	#end
+
 	override function destroy()
 	{
 		#if TOUCH_CONTROLS
@@ -77,6 +101,7 @@ class MusicBeatState extends FlxUIState
 		#if TOUCH_CONTROLS
 		if (mobileManager == null) mobileManager = new mobile.MobileControlManager(this);
 		mobile.TouchControls.ensure(this, mobileManager);
+		removeDestroyedSounds();
 		#end
 
 		if (theWorld)

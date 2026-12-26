@@ -282,7 +282,7 @@ class Paths
 			return currentTrackedAssets.get(file);
 		}
 		else if (FileSystem.exists(file))
-			bitmap = BitmapData.fromFile(file);
+			bitmap = BitmapData.fromFile(backend.DiskPath.resolve(file));
 		else
 		#end
 		{
@@ -535,7 +535,7 @@ class Paths
 		if(FileSystem.exists(file)) {
 			try {
 				if(!currentTrackedSounds.exists(file)) {
-					currentTrackedSounds.set(file, Sound.fromFile(file));
+					currentTrackedSounds.set(file, Sound.fromFile(backend.DiskPath.resolve(file)));
 				}
 			} catch (e:Dynamic) {
 				if (ClientPrefs.isDebug())
@@ -553,7 +553,7 @@ class Paths
 		try {
 			if(!currentTrackedSounds.exists(gottenPath))
 			#if MODS_ALLOWED
-				currentTrackedSounds.set(gottenPath, Sound.fromFile(#if !mobile './' + #end gottenPath));
+				currentTrackedSounds.set(gottenPath, Sound.fromFile(#if mobile backend.DiskPath.resolve(gottenPath) #else './' + gottenPath #end));
 			#else
 			{
 				var folder:String = '';
