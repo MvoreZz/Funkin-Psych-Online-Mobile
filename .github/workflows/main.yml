@@ -34,7 +34,7 @@ jobs:
             doCache: "NO"
             
           - name: iOS-NORMAL
-            os: macos-13
+            os: macos-latest
             setupCommand: sh ./setup/unix.sh
             buildArgs: "ios -final -nosign -D officialBuild"
             artifactName: iOSBuild
