@@ -18,9 +18,27 @@ class TouchControls
 	static var frame:Int = 0;
 	static var touchFrame:Int = -10;
 
-	// A pad that stopped updating keeps reporting justPressed, so only trust it right after a new touch.
+	static var touchOwner:MobileControlManager = null;
+
+	// Remembers which screen the newest touch started on.
+	static function claimTouch():Void
+	{
+		if (touchFrame != frame && FlxG.touches.justStarted().length > 0)
+		{
+			touchFrame = frame;
+			touchOwner = manager();
+		}
+	}
+
+	/**
+	 * A pad press counts only on the screen where the touch started, and only right after it started.
+	 * This stops one press from also reaching the menu underneath or the next screen.
+	 */
 	static function freshTouch():Bool
-		return FlxG.touches.justStarted().length > 0 || frame - touchFrame <= 1;
+	{
+		claimTouch();
+		return frame - touchFrame <= 1 && touchOwner != null && touchOwner == manager();
+	}
 	static var binds:Map<String, Array<String>> = null;
 
 	static final layouts:Map<String, Array<String>> = [
@@ -76,7 +94,7 @@ class TouchControls
 		initialized = true;
 		FlxG.signals.postUpdate.add(() ->
 		{
-			if (FlxG.touches.justStarted().length > 0) touchFrame = frame;
+			claimTouch();
 			frame++;
 		});
 		FunkinMobileConfig.init('MobileControls', CoolUtil.getSavePath(), 'assets/mobile/', [
