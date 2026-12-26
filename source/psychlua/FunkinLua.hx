@@ -80,6 +80,14 @@ class FunkinLua {
 
 	public function new(scriptName:String, ?skipPsychStuff:Bool = false) {
 		#if LUA_ALLOWED
+		#if mobile
+		if (backend.LuaGuard.shouldSkip()) {
+			this.scriptName = scriptName;
+			closed = true;
+			return;
+		}
+		backend.LuaGuard.begin(scriptName);
+		#end
 		lua = LuaL.newstate();
 
 		Convert.enableUnsupportedTraces = true;
@@ -206,6 +214,9 @@ class FunkinLua {
 			if (fallbackFields)
 				Lua.pop(lua, 1);
 			lua = null;
+			#if mobile
+			backend.LuaGuard.end();
+			#end
 			return;
 		}
 		
@@ -214,6 +225,9 @@ class FunkinLua {
 		
 		if (!skipPsychStuff)
 			call('onCreate', []);
+		#if mobile
+		backend.LuaGuard.end();
+		#end
 		#end
 	}
 
