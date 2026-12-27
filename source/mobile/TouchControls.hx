@@ -19,6 +19,46 @@ class TouchControls
 	static var touchFrame:Int = -10;
 
 	static var touchOwner:MobileControlManager = null;
+	static var lastScreen:MobileControlManager = null;
+	static var waitingForRelease:Bool = false;
+
+	// After any screen change, input is ignored until every finger has been lifted.
+	static function screenLocked():Bool
+	{
+		var current = manager();
+		if (current != lastScreen)
+		{
+			lastScreen = current;
+			waitingForRelease = true;
+		}
+		if (waitingForRelease && !fingerDown())
+			waitingForRelease = false;
+		return waitingForRelease;
+	}
+
+	// A finger that started this frame on the new screen does not count as held over from the old one.
+	static function fingerDown():Bool
+	{
+		for (touch in FlxG.touches.list)
+			if (touch != null && touch.pressed && !touch.justPressed)
+				return true;
+		return false;
+	}
+
+	/** Removes a menu pad while a substate covers it. `ensure` builds a new one on return. */
+	public static function releasePad(target:Dynamic, manager:MobileControlManager):Void
+	{
+		var cls:Class<Dynamic> = Type.getClass(target);
+		while (cls != null)
+		{
+			if (layouts.exists(Type.getClassName(cls)))
+			{
+				if (manager.mobilePad != null) manager.removeMobilePad();
+				return;
+			}
+			cls = Type.getSuperClass(cls);
+		}
+	}
 
 	// Remembers which screen the newest touch started on.
 	static function claimTouch():Void
@@ -37,7 +77,7 @@ class TouchControls
 	static function freshTouch():Bool
 	{
 		claimTouch();
-		return frame - touchFrame <= 1 && touchOwner != null && touchOwner == manager();
+		return !screenLocked() && frame - touchFrame <= 1 && touchOwner != null && touchOwner == manager();
 	}
 	static var binds:Map<String, Array<String>> = null;
 
@@ -94,6 +134,7 @@ class TouchControls
 		initialized = true;
 		FlxG.signals.postUpdate.add(() ->
 		{
+			screenLocked();
 			claimTouch();
 			frame++;
 		});
@@ -207,6 +248,7 @@ class TouchControls
 	{
 		if (!FlxG.mouse.justPressed) return false;
 		#if TOUCH_CONTROLS
+		if (screenLocked()) return false;
 		var pad = manager()?.mobilePad;
 		if (pad != null)
 			for (button in pad.members)

@@ -273,7 +273,7 @@ class RoomSettingsSubstate extends MusicBeatSubstate {
 		if (mouseSelectTime > 0.0)
 			mouseSelectTime -= elapsed;
 
-		if (FlxG.mouse.justPressed || FlxG.mouse.deltaX != 0 || FlxG.mouse.deltaY != 0)
+		if (mobile.TouchControls.mouseJustPressed() || FlxG.mouse.deltaX != 0 || FlxG.mouse.deltaY != 0)
 			mouseSelectTime = 0.5;
 
 		if (controls.UI_UP_P || FlxG.mouse.wheel == 1)
@@ -296,7 +296,7 @@ class RoomSettingsSubstate extends MusicBeatSubstate {
 				curSelectedID = option.ID;
             }
 
-			if (FlxG.mouse.overlaps(option, camera) && FlxG.mouse.justPressed) {
+			if (FlxG.mouse.overlaps(option, camera) && mobile.TouchControls.mouseJustPressed()) {
 				option.onClick();
 			}
 

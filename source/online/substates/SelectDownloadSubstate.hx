@@ -138,7 +138,7 @@ class SelectDownloadSubstate extends MusicBeatSubstate {
 		else if (controls.UI_DOWN_P)
 			selected++;
 
-		if (controls.BACK || (FlxG.mouse.justPressed && !FlxG.mouse.overlaps(bg, camera))) {
+		if (controls.BACK || (mobile.TouchControls.mouseJustPressed() && !FlxG.mouse.overlaps(bg, camera))) {
 			close();
 		}
 
@@ -221,7 +221,7 @@ class DownloadBox extends FlxSpriteGroup {
 	override function update(elapsed) {
 		super.update(elapsed);
 
-		if (FlxG.mouse.overlaps(bg, camera) && (FlxG.mouse.deltaX != 0 || FlxG.mouse.deltaY != 0 || FlxG.mouse.justPressed)) {
+		if (FlxG.mouse.overlaps(bg, camera) && (FlxG.mouse.deltaX != 0 || FlxG.mouse.deltaY != 0 || mobile.TouchControls.mouseJustPressed())) {
 			SelectDownloadSubstate.instance.selected = ID;
 		}
 
@@ -229,7 +229,7 @@ class DownloadBox extends FlxSpriteGroup {
 			alpha = 1.0;
 
 			@:privateAccess
-			if (SelectDownloadSubstate.instance.controls.ACCEPT || (FlxG.mouse.justPressed && FlxG.mouse.overlaps(bg, camera))) {
+			if (SelectDownloadSubstate.instance.controls.ACCEPT || (mobile.TouchControls.mouseJustPressed() && FlxG.mouse.overlaps(bg, camera))) {
 				if (name.color == FlxColor.RED) {
 					RequestSubstate.requestURL(url, true);
 				}

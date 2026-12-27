@@ -175,7 +175,7 @@ class TopPlayerSubstate extends MusicBeatSubstate {
 			LoadingScreen.toggle(false);
             close();
         }
-        else if (controls.ACCEPT || FlxG.mouse.justPressed) {
+        else if (controls.ACCEPT || mobile.TouchControls.mouseJustPressed()) {
 			if (top[curSelected] != null)
 				online.gui.sidebar.tabs.ProfileTab.view(top[curSelected].player);
         }

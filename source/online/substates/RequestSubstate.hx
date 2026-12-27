@@ -219,7 +219,7 @@ class RequestSubstate extends MusicBeatSubstate {
 			}
 		}
 
-		if (FlxG.mouse.justPressed || FlxG.mouse.justMoved) {
+		if (mobile.TouchControls.mouseJustPressed() || FlxG.mouse.justMoved) {
 			if (mouseHovers(yesBg))
 				curSelected = 0;
 			else if (mouseHovers(noBg))
@@ -247,7 +247,7 @@ class RequestSubstate extends MusicBeatSubstate {
 			}
 		}
 
-		if (FlxG.mouse.justPressed || controls.ACCEPT) {
+		if (mobile.TouchControls.mouseJustPressed() || controls.ACCEPT) {
 			switch curSelected {
 				case 0:
 					yesCallback(trust?.checked);

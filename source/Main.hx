@@ -229,14 +229,14 @@ class Main extends Sprite
 		mobile.ScreenUtil.wideScreen.enabled = ClientPrefs.data.wideScreen;
 		#end
 		
-		#if !mobile
 		fpsVar = new FPS(10, 3, 0xFFFFFF);
 		addChild(fpsVar);
-		Lib.current.stage.align = "tl";
-		Lib.current.stage.scaleMode = StageScaleMode.NO_SCALE;
 		if(fpsVar != null) {
 			fpsVar.visible = ClientPrefs.data.showFPS;
 		}
+		#if !mobile
+		Lib.current.stage.align = "tl";
+		Lib.current.stage.scaleMode = StageScaleMode.NO_SCALE;
 		#end
 
 		#if linux

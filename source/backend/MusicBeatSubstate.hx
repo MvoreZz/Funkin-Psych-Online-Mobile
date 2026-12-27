@@ -9,6 +9,13 @@ class MusicBeatSubstate extends FlxSubState
 	#end
 
 	#if TOUCH_CONTROLS
+	override function openSubState(subState:flixel.FlxSubState)
+	{
+		if (mobileManager != null && !Std.isOfType(subState, backend.CustomFadeTransition))
+			mobile.TouchControls.releasePad(this, mobileManager);
+		super.openSubState(subState);
+	}
+
 	override function draw()
 	{
 		// Only the pad that receives input is shown, so a substate's pad does not overlap its parent's.

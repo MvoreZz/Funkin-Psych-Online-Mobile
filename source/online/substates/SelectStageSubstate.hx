@@ -128,7 +128,7 @@ class SelectStageSubstate extends MusicBeatSubstate {
             updateSelection();
         }
 
-        if (controls.ACCEPT || (FlxG.mouse.justPressed && FlxG.mouse.overlaps(options.members[curSelected], camera))) {
+        if (controls.ACCEPT || (mobile.TouchControls.mouseJustPressed() && FlxG.mouse.overlaps(options.members[curSelected], camera))) {
             if (curSelected == 0) {
                 Alert.alert("Stage set to default!");
                 GameClient.send("setStage", ['', '', '']);
