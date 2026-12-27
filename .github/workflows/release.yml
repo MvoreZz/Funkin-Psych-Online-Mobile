@@ -18,9 +18,7 @@ jobs:
             os: ubuntu-latest
             buildArgs: "android -final -D officialBuild"
             artifactName: androidBuild
-            artifactPath: |
-              export/release/android/bin/app/build/outputs/apk/**/*.apk
-              export/release/android/bin/app/build/outputs/bundle/**/*.aab
+            artifactPath: "export/release/android/bin/app/build/outputs/apk/**/*.apk"
             setupCommand: "true"
             doCache: "YES"
           # - name: iOS NORMAL
@@ -75,7 +73,6 @@ jobs:
           prerelease: false
           files: |
             /home/runner/*.apk
-            /home/runner/*.aab
             # /home/runner/*.ipa
             /home/runner/*.tar
             /home/runner/*.zip
