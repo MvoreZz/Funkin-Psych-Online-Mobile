@@ -36,6 +36,7 @@ class SaveVariables {
 	public var middleScroll:Bool = false;
 	public var opponentStrums:Bool = true;
 	public var showFPS:Bool = false;
+	public var mobileFpsDefaulted:Bool = false;
 	public var flashing:Bool = true;
 	public var autoPause:Bool = true;
 	public var antialiasing:Bool = true;
@@ -405,6 +406,13 @@ class ClientPrefs {
 				data.arrowRGBPixelMap.set(key, value);
 		}
 		
+		#if mobile
+		// Turn the counter on once, also for existing saves. It can still be switched off in the options.
+		if (!data.mobileFpsDefaulted) {
+			data.showFPS = true;
+			data.mobileFpsDefaulted = true;
+		}
+		#end
 		if(Main.fpsVar != null) {
 			Main.fpsVar.visible = data.showFPS;
 		}

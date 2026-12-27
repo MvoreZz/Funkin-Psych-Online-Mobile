@@ -34,6 +34,9 @@ class MusicBeatState extends FlxUIState
 
 	override function draw()
 	{
+		if (mobileManager != null && subState != null && !Std.isOfType(subState, backend.CustomFadeTransition))
+			mobile.TouchControls.releasePad(this, mobileManager);
+
 		// Only the pad that receives input is shown, so a substate's pad does not overlap its parent's.
 		if (mobileManager != null && mobileManager.mobilePad != null)
 			mobileManager.mobilePad.visible = mobile.TouchControls.manager() == mobileManager;

@@ -149,6 +149,9 @@ class TouchControls
 	public static function ensure(target:Dynamic, manager:MobileControlManager):Void
 	{
 		if (manager.mobilePad != null) return;
+		// No pad while a substate covers this screen.
+		var covering = Std.isOfType(target, FlxState) ? (cast target : FlxState).subState : null;
+		if (covering != null && !Std.isOfType(covering, backend.CustomFadeTransition)) return;
 		var cls:Class<Dynamic> = Type.getClass(target);
 		var layout:Array<String> = null;
 		while (cls != null && layout == null)

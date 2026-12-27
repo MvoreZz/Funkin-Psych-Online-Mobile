@@ -232,7 +232,11 @@ class Main extends Sprite
 		fpsVar = new FPS(10, 3, 0xFFFFFF);
 		addChild(fpsVar);
 		if(fpsVar != null) {
-			fpsVar.visible = ClientPrefs.data.showFPS;
+			fpsVar.visible = #if mobile true #else ClientPrefs.data.showFPS #end;
+			#if mobile
+			// The stage is in device pixels, so enlarge the text on high resolution screens.
+			fpsVar.scaleX = fpsVar.scaleY = Math.max(1, Lib.current.stage.stageHeight / 540);
+			#end
 		}
 		#if !mobile
 		Lib.current.stage.align = "tl";

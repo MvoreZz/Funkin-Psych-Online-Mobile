@@ -67,6 +67,22 @@ class FPS extends TextField
 		#end
 	}
 
+	#if mobile
+	var deviceInfo:String = null;
+
+	// Psych Online version, then the system version with its API level.
+	static function getDeviceInfo():String
+	{
+		var info:String = "\nPsych Online " + lime.app.Application.current.meta.get('version');
+		#if android
+		info += "\nAndroid " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")";
+		#else
+		info += "\n" + lime.system.System.platformName + " " + lime.system.System.platformVersion;
+		#end
+		return info;
+	}
+	#end
+
 	// Event Handlers
 	@:noCompletion
 	private #if !flash override #end function __enterFrame(deltaTime:Float):Void
@@ -87,6 +103,10 @@ class FPS extends TextField
 		if (currentCount != cacheCount /*&& visible*/)
 		{
 			text = "FPS: " + currentFPS;
+			#if mobile
+			if (deviceInfo == null) deviceInfo = getDeviceInfo();
+			text += deviceInfo;
+			#end
 			var memoryMegas:Float = 0;
 			
 			#if openfl
