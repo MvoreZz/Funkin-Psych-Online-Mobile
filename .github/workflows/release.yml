@@ -18,7 +18,9 @@ jobs:
             os: ubuntu-latest
             buildArgs: "android -final -D officialBuild"
             artifactName: androidBuild
-            artifactPath: "export/release/android/bin/app/build/outputs/apk/release/*.apk"
+            artifactPath: |
+              export/release/android/bin/app/build/outputs/apk/**/*.apk
+              export/release/android/bin/app/build/outputs/bundle/**/*.aab
             setupCommand: "true"
             doCache: "YES"
           # - name: iOS NORMAL
@@ -50,7 +52,11 @@ jobs:
           path: /home/runner
 
       - name: Move Android File
-        run: mv /home/runner/${{ env.PROJECT_NAME }}-release.apk /home/runner/${{ env.PROJECT_NAME }}-Android.apk
+        run: |
+          apk=$(find /home/runner -name "*.apk" | head -n 1)
+          if [ -n "$apk" ]; then
+            mv "$apk" "/home/runner/${{ env.PROJECT_NAME }}-Android.apk"
+          fi
 
       # - name: Download iOS Build
       #   uses: actions/download-artifact@main
@@ -69,6 +75,7 @@ jobs:
           prerelease: false
           files: |
             /home/runner/*.apk
+            /home/runner/*.aab
             # /home/runner/*.ipa
             /home/runner/*.tar
             /home/runner/*.zip
