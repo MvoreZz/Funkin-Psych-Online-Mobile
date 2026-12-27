@@ -132,6 +132,7 @@ class TouchControls
 	{
 		if (initialized) return;
 		initialized = true;
+		FlxG.plugins.addPlugin(new PadUpdater());
 		FlxG.signals.postUpdate.add(() ->
 		{
 			screenLocked();
@@ -164,6 +165,7 @@ class TouchControls
 		var action:String = layout[1];
 		if (action == 'FREEPLAY' && online.GameClient.isConnected()) action = 'FREEPLAY_ONLINE';
 		manager.addMobilePad(layout[0], action);
+		manager.mobilePad.active = false; // PadUpdater updates it
 		// Results are left by tapping the screen; chat and taunt buttons stay.
 		if (Type.getClassName(Type.getClass(target)) == 'online.states.ResultsState')
 			manager.mobilePad.getButton('buttonB')?.kill();
