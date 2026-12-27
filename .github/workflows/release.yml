@@ -14,20 +14,20 @@ jobs:
     strategy:
       matrix:
         include:
-          - name: Android
+          - name: Android NORMAL
             os: macos-15
             buildArgs: "android -final -D officialBuild"
             artifactName: androidBuild
             artifactPath: "export/release/android/bin/app/build/outputs/apk/release/*.apk"
-            setupCommand: ""
-            doCache: true
-          - name: iOS
+            setupCommand: "true"
+            doCache: "YES"
+          - name: iOS NORMAL
             os: macos-15
             buildArgs: "ios -final -nosign -D officialBuild"
             artifactName: iOSBuild
             artifactPath: "export/release/ios/build/Release-iphoneos/*.ipa"
-            setupCommand: ""
-            doCache: true
+            setupCommand: "true"
+            doCache: "YES"
     uses: ./.github/workflows/build.yml
     with:
       name: ${{ matrix.name }}
