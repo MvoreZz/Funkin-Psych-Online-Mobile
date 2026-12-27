@@ -183,11 +183,13 @@ jobs:
         if: startsWith(inputs.name, 'iOS')
         run: |
           brew install ldid
-          cd export/release/ios/build/Release-iphoneos/${{ env.PROJECT_NAME }}.app
-          ldid -S../../../${{ env.PROJECT_NAME }}/${{ env.PROJECT_NAME }}.entitlements ${{ env.PROJECT_NAME }}
-          cd ..
+          cd export/release/ios/build/Release-iphoneos
+          app=$(ls -d *.app | head -n 1)
+          name=${app%.app}
+          ents=$(find ../.. -name '*.entitlements' | head -n 1)
+          if [ -n "$ents" ]; then ldid -S"$ents" "$app/$name"; else ldid -S "$app/$name"; fi
           mkdir Payload
-          mv ${{ env.PROJECT_NAME }}.app Payload
+          mv "$app" Payload
           zip -r ${{ env.PROJECT_NAME }}.ipa Payload
 
       - name: Upload Artifact
