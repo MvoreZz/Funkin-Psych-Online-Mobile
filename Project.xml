@@ -38,7 +38,7 @@
 
 	<define name="TOUCH_CONTROLS" if="mobile"/>
 
-	<!-- Required by the ArkoseLabs Lime fork with OpenFL 9.3.3 -->
+	<!-- Required with OpenFL 9.3.3 -->
 	<haxedef name="lime_use_old_deltatime" />
 	<haxedef name="lime_disable_motion_sensors" />
 
