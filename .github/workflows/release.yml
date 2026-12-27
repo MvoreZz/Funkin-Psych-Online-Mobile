@@ -20,7 +20,7 @@ jobs:
             artifactName: androidBuild
             artifactPath: "export/release/android/bin/app/build/outputs/apk/**/*.apk"
             setupCommand: "true"
-            doCache: "YES"
+            doCache: "NO"
           # - name: iOS NORMAL
           #   os: macos-15
           #   buildArgs: "ios -final -nosign -D officialBuild"
