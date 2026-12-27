@@ -15,25 +15,25 @@ class TouchControls
 {
 	#if TOUCH_CONTROLS
 	static var initialized:Bool = false;
-	static var updatedPad:mobile.MobilePad = null;
-	static var updatedAt:Int = -1;
+	static var frame:Int = 0;
+	static var presses:Map<String, {pad:mobile.MobilePad, first:Int, last:Int}> = [];
 
 	/**
-	 * The active pad, updated at most once per frame and before it is first read.
-	 * `justPressed` is then true for exactly one frame, wherever the menu checks it.
+	 * A button can still read as `justPressed` on the frame after the tap, depending on whether a menu
+	 * checks it before or after updating. This lets each tap count on one frame only.
+	 * It only filters the answer; buttons update exactly as usual.
 	 */
-	static function freshPad():mobile.MobilePad
+	static function once(pad:mobile.MobilePad, id:String, raw:Bool):Bool
 	{
-		var pad = manager()?.mobilePad;
-		if (pad == null || !pad.exists || pad.active) return pad; // gameplay pads update themselves
-
-		if (updatedPad != pad || updatedAt != FlxG.game.ticks)
+		if (!raw) return false;
+		var press = presses.get(id);
+		if (press == null || press.pad != pad || frame - press.last > 1)
 		{
-			updatedPad = pad;
-			updatedAt = FlxG.game.ticks;
-			pad.update(FlxG.elapsed);
+			presses.set(id, {pad: pad, first: frame, last: frame});
+			return true;
 		}
-		return pad;
+		press.last = frame;
+		return press.first == frame;
 	}
 
 	/** Removes a menu pad while a substate covers it. `ensure` builds a new one on return. */
@@ -104,6 +104,7 @@ class TouchControls
 	{
 		if (initialized) return;
 		initialized = true;
+		FlxG.signals.preUpdate.add(() -> frame++);
 		FunkinMobileConfig.init('MobileControls', CoolUtil.getSavePath(), 'assets/mobile/', [
 			['MobilePad/DPadModes', FunkinButtonModes.DPAD],
 			['MobilePad/ActionModes', FunkinButtonModes.ACTION],
@@ -130,7 +131,6 @@ class TouchControls
 		var action:String = layout[1];
 		if (action == 'FREEPLAY' && online.GameClient.isConnected()) action = 'FREEPLAY_ONLINE';
 		manager.addMobilePad(layout[0], action);
-		manager.mobilePad.active = false; // updated on demand by freshPad()
 		// Results are left by tapping the screen; chat and taunt buttons stay.
 		if (Type.getClassName(Type.getClass(target)) == 'online.states.ResultsState')
 			manager.mobilePad.getButton('buttonB')?.kill();
@@ -181,11 +181,11 @@ class TouchControls
 		var ids:Array<String> = getBinds(key);
 		var current:MobileControlManager = manager();
 		if (ids == null || current == null) return false;
-		var pad = freshPad();
+		var pad = current.mobilePad;
 		var box = current.hitbox;
 		return switch (type)
 		{
-			case 0: (pad != null && pad.justPressed(ids) == true) || (box != null && box.visible && box.justPressed(ids) == true);
+			case 0: (pad != null && once(pad, key, pad.justPressed(ids) == true)) || (box != null && box.visible && box.justPressed(ids) == true);
 			case 1: (pad != null && pad.pressed(ids) == true) || (box != null && box.visible && box.pressed(ids) == true);
 			default: (pad != null && pad.justReleased(ids) == true) || (box != null && box.visible && box.justReleased(ids) == true);
 		}
@@ -202,16 +202,16 @@ class TouchControls
 		return #if TOUCH_CONTROLS check(key, 2) #else false #end;
 
 	public static function justPressed(button:String):Bool
-		return #if TOUCH_CONTROLS freshPad()?.justPressed(button) == true #else false #end;
+		return #if TOUCH_CONTROLS manager()?.mobilePad != null && once(manager().mobilePad, button, manager().mobilePad.justPressed(button) == true) #else false #end;
 
 	public static function pressed(button:String):Bool
-		return #if TOUCH_CONTROLS freshPad()?.pressed(button) == true #else false #end;
+		return #if TOUCH_CONTROLS manager()?.mobilePad?.pressed(button) == true #else false #end;
 
 	public static function justReleased(button:String):Bool
-		return #if TOUCH_CONTROLS freshPad()?.justReleased(button) == true #else false #end;
+		return #if TOUCH_CONTROLS manager()?.mobilePad?.justReleased(button) == true #else false #end;
 
 	public static function released(button:String):Bool
-		return #if TOUCH_CONTROLS freshPad()?.released(button) == true #else false #end;
+		return #if TOUCH_CONTROLS manager()?.mobilePad?.released(button) == true #else false #end;
 
 	/** Mouse/touch click that did not land on a virtual pad button. Same as FlxG.mouse.justPressed on desktop. */
 	public static function mouseJustPressed():Bool
