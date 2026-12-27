@@ -234,8 +234,8 @@ class Main extends Sprite
 		if(fpsVar != null) {
 			fpsVar.visible = #if mobile true #else ClientPrefs.data.showFPS #end;
 			#if mobile
-			// The stage is in device pixels, so enlarge the text on high resolution screens.
-			fpsVar.scaleX = fpsVar.scaleY = Math.max(1, Lib.current.stage.stageHeight / 540);
+			// Same size as Arkose's counter: follow the game's zoom, never smaller than 1.
+			fpsVar.scaleX = fpsVar.scaleY = Math.max(1, Math.min(Lib.current.stage.stageWidth / FlxG.width, Lib.current.stage.stageHeight / FlxG.height));
 			#end
 		}
 		#if !mobile
