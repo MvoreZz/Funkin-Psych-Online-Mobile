@@ -2191,6 +2191,10 @@ class PlayState extends MusicBeatState
 
 		generateStaticArrows(0);
 		generateStaticArrows(1);
+		#if TOUCH_CONTROLS
+		// Before the default positions are stored, so scripts see where the strums really are.
+		arrangeVSliceStrums();
+		#end
 		for (i in 0...playerStrums.length) {
 			setOnScripts('defaultPlayerStrumX' + i, playerStrums.members[i].x);
 			setOnScripts('defaultPlayerStrumY' + i, playerStrums.members[i].y);
@@ -2200,6 +2204,9 @@ class PlayState extends MusicBeatState
 			setOnScripts('defaultOpponentStrumY' + i, opponentStrums.members[i].y);
 			// if(ClientPrefs.data.middleScroll) opponentStrums.members[i].visible = false;
 		}
+		#if TOUCH_CONTROLS
+		applyVSliceHitbox();
+		#end
 	}
 
 	public function startCountdown()
@@ -2223,10 +2230,6 @@ class PlayState extends MusicBeatState
 			}
 			if (!GameClient.isConnected())
 				generateStrums();
-
-			#if TOUCH_CONTROLS
-			applyVSliceHitbox();
-			#end
 
 			startedCountdown = true;
 			canPause = true;
@@ -5897,6 +5900,54 @@ class PlayState extends MusicBeatState
 		mobileManager.addMobilePadCamera();
 
 		addPlayStateHitbox();
+		if (playerStrums.length > 0) applyVSliceHitbox();
+	}
+
+	/**
+	 * V Slice layout: your strums are spread across the screen for your thumbs,
+	 * and the other side's strums become small ones in the top left corner.
+	 */
+	function arrangeVSliceStrums():Void
+	{
+		if (!ClientPrefs.data.ogGameControls || Note.maniaKeys >= 10) return;
+
+		var mine = getPlayerStrums();
+		var other = mine == playerStrums ? opponentStrums : playerStrums;
+		var keys:Int = Note.maniaKeys;
+
+		for (i in 0...mine.length)
+		{
+			var strum = mine.members[i];
+			if (keys == 4)
+			{
+				strum.screenCenter(X);
+				strum.x += [-360, -140, 140, 360][i];
+			}
+			else
+				strum.x = (FlxG.width / keys) * i + (FlxG.width / keys - strum.width) / 2;
+		}
+
+		for (i in 0...other.length)
+		{
+			var strum = other.members[i];
+			if (keys != 4)
+			{
+				strum.visible = false;
+				strum.x = -9999;
+				continue;
+			}
+			strum.scale.set(strum.scale.x / 1.75, strum.scale.y / 1.75);
+			strum.updateHitbox();
+			strum.playAnim('static');
+			strum.x = 10 + i * 65;
+			strum.y = 40;
+		}
+
+		// Full size notes would cover the small strums, so the other side's notes are hidden.
+		var myNotesAreMustPress:Bool = mine == playerStrums;
+		for (note in unspawnNotes)
+			if (note.mustPress != myNotesAreMustPress)
+				note.visible = false;
 	}
 
 	function applyVSliceHitbox():Void
