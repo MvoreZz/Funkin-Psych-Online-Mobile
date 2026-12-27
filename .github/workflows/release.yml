@@ -19,18 +19,24 @@ jobs:
             buildArgs: "android -final -D officialBuild"
             artifactName: androidBuild
             artifactPath: "export/release/android/bin/app/build/outputs/apk/release/*.apk"
+            setupCommand: ""
+            doCache: true
           - name: iOS
             os: macos-15
             buildArgs: "ios -final -nosign -D officialBuild"
             artifactName: iOSBuild
             artifactPath: "export/release/ios/build/Release-iphoneos/*.ipa"
+            setupCommand: ""
+            doCache: true
     uses: ./.github/workflows/build.yml
     with:
-        name: ${{ matrix.name }}
-        os: ${{ matrix.os }}
-        buildArgs: ${{ matrix.buildArgs }}
-        artifactName: ${{ matrix.artifactName }}
-        artifactPath: ${{ matrix.artifactPath }}
+      name: ${{ matrix.name }}
+      os: ${{ matrix.os }}
+      buildArgs: ${{ matrix.buildArgs }}
+      artifactName: ${{ matrix.artifactName }}
+      artifactPath: ${{ matrix.artifactPath }}
+      setupCommand: ${{ matrix.setupCommand }}
+      doCache: ${{ matrix.doCache }}
 
   Releaser:
     needs: [build]
@@ -66,3 +72,4 @@ jobs:
             /home/runner/*.ipa
             /home/runner/*.tar
             /home/runner/*.zip
+            
