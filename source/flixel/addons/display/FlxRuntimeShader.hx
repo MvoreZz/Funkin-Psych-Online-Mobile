@@ -264,6 +264,29 @@ class FlxRuntimeShader extends FlxShader
 				";
 	}
 
+	#if mobile
+	// Android uses OpenGL ES: desktop #version lines fail, and a float precision is required.
+	function toMobileSource(source:String):String
+	{
+		var body:String = ~/^[ \t]*#version[^\n]*$/gm.replace(source, '');
+		var precision:String = ~/precision\s+(lowp|mediump|highp)\s+float/.match(body) ? '' : buildPrecisionHeaders();
+		return '#version 100\n' + precision + body;
+	}
+
+	function saveShaderError(error:Dynamic)
+	{
+		trace('Shader failed to compile: $error');
+		try
+		{
+			if (!sys.FileSystem.exists('crash'))
+				sys.FileSystem.createDirectory('crash');
+			sys.io.File.saveContent('crash/shader_error.txt', Std.string(error));
+		}
+		catch (e:Dynamic)
+			trace('Could not save the shader error: $e');
+	}
+	#end
+
 	/**
 	 * The parent function that initializes the shader.
 	 * This is done to add the `#version` shader directive.
@@ -298,6 +321,11 @@ class FlxRuntimeShader extends FlxShader
 			var fragment = StringTools.replace(glFragmentSource, PRAGMA_PRECISION, precisionHeaders);
 			fragment = StringTools.replace(fragment, PRAGMA_VERSION, versionHeader);
 			
+			#if mobile
+			vertex = toMobileSource(vertex);
+			fragment = toMobileSource(fragment);
+			#end
+
 			var id = vertex + fragment;
 
 			if (__context.__programs.exists(id)) {
@@ -306,7 +334,19 @@ class FlxRuntimeShader extends FlxShader
 			} else {
 				// Build the program.
 				program = __context.createProgram(GLSL);
+				#if mobile
+				// A shader the phone cannot compile is replaced with a plain one instead of closing the game.
+				try
+					program.__glProgram = __createGLProgram(vertex, fragment)
+				catch (error:Dynamic)
+				{
+					saveShaderError(error);
+					program.__glProgram = __createGLProgram(shaders.ErrorHandledShader.FALLBACK_VERTEX,
+						shaders.ErrorHandledShader.FALLBACK_FRAGMENT);
+				}
+				#else
 				program.__glProgram = __createGLProgram(vertex, fragment);
+				#end
 				__context.__programs.set(id, program);
 			}
 
