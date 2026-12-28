@@ -376,7 +376,7 @@ class MainMenuState extends MusicBeatState
 					});
 				}
 			}
-			#if desktop
+			#if (desktop || mobile)
 			else if ((controls.justPressed('debug_1') || mobile.TouchControls.justPressed('E')))
 			{
 				selectedSomethin = true;
