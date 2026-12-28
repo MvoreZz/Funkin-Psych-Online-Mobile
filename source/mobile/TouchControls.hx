@@ -115,7 +115,12 @@ class TouchControls
 	// Called from update so cameras reset during create() cannot drop the pad.
 	public static function ensure(target:Dynamic, manager:MobileControlManager):Void
 	{
-		if (manager.mobilePad != null) return;
+		if (manager.mobilePad != null)
+		{
+			if (Type.getClassName(Type.getClass(target)) == 'online.states.RoomState')
+				updateRoomPad(manager.mobilePad);
+			return;
+		}
 		// No pad while a substate covers this screen.
 		var covering = Std.isOfType(target, FlxState) ? (cast target : FlxState).subState : null;
 		if (covering != null && !Std.isOfType(covering, backend.CustomFadeTransition)) return;
@@ -135,6 +140,28 @@ class TouchControls
 		if (Type.getClassName(Type.getClass(target)) == 'online.states.ResultsState')
 			manager.mobilePad.getButton('buttonB')?.kill();
 		manager.addMobilePadCamera();
+	}
+
+	/**
+	 * Lobby layout: only Y, C and B, on the right above the lobby text.
+	 */
+	static function updateRoomPad(pad:mobile.MobilePad):Void
+	{
+		var b = pad.getButton('buttonB');
+		var c = pad.getButton('buttonC');
+		var y = pad.getButton('buttonY');
+		if (b == null || c == null || y == null) return;
+
+		b.x = FlxG.width - b.width;
+		b.y = 297;
+		c.x = b.x - c.width;
+		c.y = b.y;
+		y.x = b.x;
+		y.y = b.y - y.height;
+
+		for (button in pad.members)
+			if (button != null && button != b && button != c && button != y && button.exists)
+				button.kill(); // not drawn and not pressable
 	}
 
 	public static function manager():MobileControlManager
