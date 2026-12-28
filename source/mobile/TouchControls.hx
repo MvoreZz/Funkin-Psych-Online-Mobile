@@ -142,12 +142,12 @@ class TouchControls
 		manager.addMobilePadCamera();
 		if (Type.getClassName(Type.getClass(target)) == 'online.states.RoomState')
 		{
-			manager.mobilePad.y -= 300; // Arkose's position, clear of the lobby text
+			manager.mobilePad.y -= 300; // position, clear of the lobby text
 			updateRoomPad(manager.mobilePad);
 		}
 	}
 
-	// Same as Arkose's lobby: the arrows, T and M show only while Y is held.
+	// Same lobby: the arrows, T and M show only while Y is held.
 	static function updateRoomPad(pad:mobile.MobilePad):Void
 	{
 		var held:Bool = pad.getButton('buttonY')?.pressed == true;
