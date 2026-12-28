@@ -15,19 +15,19 @@ jobs:
       matrix:
         include:
           - name: Android NORMAL
-            os: ubuntu-latest
-            buildArgs: "android -final -D officialBuild"
+            os: macos-15
+            buildArgs: "android"
             artifactName: androidBuild
             artifactPath: "export/release/android/bin/app/build/outputs/apk/**/*.apk"
             setupCommand: "true"
-            doCache: "YES"
-          # - name: iOS NORMAL
-          #   os: macos-15
-          #   buildArgs: "ios -final -nosign -D officialBuild"
-          #   artifactName: iOSBuild
-          #   artifactPath: "export/release/ios/build/Release-iphoneos/*.ipa"
-          #   setupCommand: "true"
-          #   doCache: "YES"
+            doCache: "NO"
+          - name: iOS NORMAL
+            os: macos-15-intel
+            buildArgs: "ios -final -nosign -D officialBuild"
+            artifactName: iOSBuild
+            artifactPath: "export/release/ios/build/Release-iphoneos/*.ipa"
+            setupCommand: "true"
+            doCache: "NO"
     uses: ./.github/workflows/build.yml
     with:
       name: ${{ matrix.name }}
@@ -50,20 +50,16 @@ jobs:
           path: /home/runner
 
       - name: Move Android File
-        run: |
-          apk=$(find /home/runner -name "*.apk" | head -n 1)
-          if [ -n "$apk" ]; then
-            mv "$apk" "/home/runner/${{ env.PROJECT_NAME }}-Android.apk"
-          fi
+        run: mv /home/runner/${{ env.PROJECT_NAME }}-release.apk /home/runner/${{ env.PROJECT_NAME }}-Android.apk
 
-      # - name: Download iOS Build
-      #   uses: actions/download-artifact@main
-      #   with:
-      #     name: iOSBuild
-      #     path: ${{ github.workspace }}
+      - name: Download iOS Build
+        uses: actions/download-artifact@main
+        with:
+          name: iOSBuild
+          path: ${{ github.workspace }}
 
-      # - name: Move iOS File
-      #   run: mv ${{ github.workspace }}/${{ env.PROJECT_NAME }}.ipa /home/runner/${{ env.PROJECT_NAME }}-iOS.ipa
+      - name: Move iOS File
+        run: mv ${{ github.workspace }}/${{ env.PROJECT_NAME }}.ipa /home/runner/${{ env.PROJECT_NAME }}-iOS.ipa
 
       - name: Publish The Release
         uses: softprops/action-gh-release@v2
@@ -73,7 +69,7 @@ jobs:
           prerelease: false
           files: |
             /home/runner/*.apk
-            # /home/runner/*.ipa
+            /home/runner/*.ipa
             /home/runner/*.tar
             /home/runner/*.zip
             
