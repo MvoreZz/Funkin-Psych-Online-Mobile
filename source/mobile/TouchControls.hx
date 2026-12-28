@@ -66,6 +66,7 @@ class TouchControls
 		'substates.PauseSubState' => ['FULL', 'A_B'],
 		'substates.Prompt' => ['LEFT_RIGHT', 'A_B'],
 		'substates.PromptSubState' => ['LEFT_RIGHT', 'A_B'],
+		'states.MainMenuState' => ['NONE', 'E'],
 		'states.FreeplayState' => ['FULL', 'FREEPLAY'],
 		'states.StoryMenuState' => ['FULL', 'A_B_X_Y'],
 		'states.FlashingState' => ['NONE', 'A_B'],
@@ -142,12 +143,12 @@ class TouchControls
 		manager.addMobilePadCamera();
 		if (Type.getClassName(Type.getClass(target)) == 'online.states.RoomState')
 		{
-			manager.mobilePad.y -= 300; // position, clear of the lobby text
+			manager.mobilePad.y -= 300; // Arkose's position, clear of the lobby text
 			updateRoomPad(manager.mobilePad);
 		}
 	}
 
-	// Same lobby: the arrows, T and M show only while Y is held.
+	// Same as Arkose's lobby: the arrows, T and M show only while Y is held.
 	static function updateRoomPad(pad:mobile.MobilePad):Void
 	{
 		var held:Bool = pad.getButton('buttonY')?.pressed == true;
