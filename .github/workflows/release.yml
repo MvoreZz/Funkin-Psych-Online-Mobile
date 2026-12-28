@@ -12,15 +12,20 @@ jobs:
   build:
     name: ${{ matrix.name }}
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - name: Android
-            os: macos-15
+          - name: Android-NORMAL
+            os: ubuntu-latest
+            setupCommand: sh ./setup/unix-alter.sh
+            doCache: "NO"
             buildArgs: "android -final -D officialBuild"
             artifactName: androidBuild
-            artifactPath: "export/release/android/bin/app/build/outputs/apk/release/*.apk"
-          - name: iOS
-            os: macos-15
+            artifactPath: "export/release/android/bin/app/build/outputs/apk/**/*.apk"
+          - name: iOS-NORMAL
+            os: macos-15-intel
+            setupCommand: sh ./setup/unix.sh
+            doCache: "NO"
             buildArgs: "ios -final -nosign -D officialBuild"
             artifactName: iOSBuild
             artifactPath: "export/release/ios/build/Release-iphoneos/*.ipa"
@@ -28,7 +33,9 @@ jobs:
     with:
         name: ${{ matrix.name }}
         os: ${{ matrix.os }}
+        setupCommand: ${{ matrix.setupCommand }}
         buildArgs: ${{ matrix.buildArgs }}
+        doCache: ${{ matrix.doCache }}
         artifactName: ${{ matrix.artifactName }}
         artifactPath: ${{ matrix.artifactPath }}
 
@@ -41,10 +48,10 @@ jobs:
         uses: actions/download-artifact@main
         with:
           name: androidBuild
-          path: /home/runner
+          path: ${{ runner.temp }}/android
 
       - name: Move Android File
-        run: mv /home/runner/${{ env.PROJECT_NAME }}-release.apk /home/runner/${{ env.PROJECT_NAME }}-Android.apk
+        run: mv "$(find "$RUNNER_TEMP/android" -name '*.apk' | head -n 1)" /home/runner/${{ env.PROJECT_NAME }}-Android.apk
 
       - name: Download iOS Build
         uses: actions/download-artifact@main
