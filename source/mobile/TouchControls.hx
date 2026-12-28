@@ -140,28 +140,22 @@ class TouchControls
 		if (Type.getClassName(Type.getClass(target)) == 'online.states.ResultsState')
 			manager.mobilePad.getButton('buttonB')?.kill();
 		manager.addMobilePadCamera();
+		if (Type.getClassName(Type.getClass(target)) == 'online.states.RoomState')
+		{
+			manager.mobilePad.y -= 300; // Arkose's position, clear of the lobby text
+			updateRoomPad(manager.mobilePad);
+		}
 	}
 
-	/**
-	 * Lobby layout: only Y, C and B, on the right above the lobby text.
-	 */
+	// Same as Arkose's lobby: the arrows, T and M show only while Y is held.
 	static function updateRoomPad(pad:mobile.MobilePad):Void
 	{
-		var b = pad.getButton('buttonB');
-		var c = pad.getButton('buttonC');
-		var y = pad.getButton('buttonY');
-		if (b == null || c == null || y == null) return;
-
-		b.x = FlxG.width - b.width;
-		b.y = 297;
-		c.x = b.x - c.width;
-		c.y = b.y;
-		y.x = b.x;
-		y.y = b.y - y.height;
-
-		for (button in pad.members)
-			if (button != null && button != b && button != c && button != y && button.exists)
-				button.kill(); // not drawn and not pressable
+		var held:Bool = pad.getButton('buttonY')?.pressed == true;
+		for (name in ['buttonLeft', 'buttonRight', 'buttonUp', 'buttonDown', 'buttonT', 'buttonM'])
+		{
+			var button = pad.getButton(name);
+			if (button != null) button.visible = held;
+		}
 	}
 
 	public static function manager():MobileControlManager
